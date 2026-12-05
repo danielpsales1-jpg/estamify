@@ -9,7 +9,7 @@ const linkWhatsApp = (mensagem) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 
 const mensagemProduto = (produto) =>
-  `Olá! Vim pelo site da ESTAMIFY e tenho interesse em *${produto}*. Gostaria de conhecer as opções de personalização e consultar os preços. Sei que o pedido mínimo é de 20 peças.`;
+  `Olá! Vim pelo site da ESTAMIFY e tenho interesse em *${produto}*. Gostaria de conhecer as opções de personalização e consultar os preços. Sei que o pedido mínimo é de 10 peças.`;
 
 const CATEGORIAS = [
   "Todos",
@@ -79,7 +79,7 @@ function ImagemProduto({ basePath, alt, loading, cor = "#ffffff" }) {
   if (esgotou) {
     return (
       <span className="image-unavailable">
-        Imagem não encontrada: {basePath}
+        Imagem indisponível no momento
       </span>
     );
   }
@@ -365,7 +365,7 @@ function App() {
   const [progressoScroll, setProgressoScroll] = useState(0);
 
   const [produtoOrcamento, setProdutoOrcamento] = useState(PRODUTOS[0].nome);
-  const [quantidadeOrcamento, setQuantidadeOrcamento] = useState("20");
+  const [quantidadeOrcamento, setQuantidadeOrcamento] = useState("10");
   const [tecnicaOrcamento, setTecnicaOrcamento] = useState("Preciso de orientação");
   const heroRef = useRef(null);
 
@@ -513,7 +513,7 @@ function App() {
       <header className="navbar">
         <a href="#inicio" className="logo" onClick={fecharMenu}>
           <span className="logo-name">
-            ESTA<span>MIFY</span>
+            Estamify<span>.</span>
           </span>
           <span className="logo-tag">Sua arte • Seu estilo</span>
         </a>
@@ -540,6 +540,7 @@ function App() {
           <a href="#video" onClick={fecharMenu}>Nosso trabalho</a>
           <a href="#tecnicas" onClick={fecharMenu}>Estamparia</a>
           <a href="#sobre" onClick={fecharMenu}>Sobre</a>
+          <a href="#faq" onClick={fecharMenu}>Dúvidas</a>
           <a
             href={linkWhatsApp("Olá! Vim pelo site da ESTAMIFY e gostaria de um orçamento.")}
             target="_blank" rel="noreferrer"
@@ -559,12 +560,12 @@ function App() {
           onMouseMove={handleHeroMouseMove}
         >
           <div className="hero-content">
-            <span className="eyebrow">ESTAMIFY • PERSONALIZAÇÃO</span>
+            <span className="eyebrow">ESTAMPARIA PROFISSIONAL · A PARTIR DE 10 PEÇAS</span>
 
             <h1>
-              SUA CAMISETA.
+              Sua marca,
               <br />
-              <span>SUA IDENTIDADE.</span>
+              <span>sua identidade.</span>
             </h1>
 
             <p>
@@ -576,7 +577,7 @@ function App() {
               <a
                 className="button button-gold"
                 href={linkWhatsApp(
-                  "Olá! Vim pelo site da ESTAMIFY e quero personalizar camisetas. Gostaria de consultar as opções e os preços. Sei que o pedido mínimo é de 20 peças."
+                  "Olá! Vim pelo site da ESTAMIFY e quero personalizar camisetas. Gostaria de consultar as opções e os preços. Sei que o pedido mínimo é de 10 peças."
                 )}
                 target="_blank"
                 rel="noreferrer"
@@ -589,7 +590,7 @@ function App() {
             <div className="hero-meta">
               <span className="hero-meta-item">
                 <span className="dot-gold" aria-hidden="true" />
-                Pedido mínimo de 20 peças
+                Pedido mínimo de 10 peças
               </span>
               <span className="hero-meta-item"><span className="dot-gold" aria-hidden="true" />Silk Screen e DTF</span>
               <span className="hero-meta-item"><span className="dot-gold" aria-hidden="true" />Prazo transparente</span>
@@ -598,8 +599,8 @@ function App() {
 
           <div className="hero-visual hero-shirt-visual">
             <img
-              src="/estamify-camisetas-hero.png"
-              alt="Camiseta personalizada ESTAMIFY"
+              src="/estamify-premium/hero.webp"
+              alt="Ilustração de modelos vestindo camisetas Estamify"
               loading="eager"
               fetchPriority="high"
               onError={(e) => {
@@ -612,14 +613,21 @@ function App() {
         <div className="trust-strip">
           <span>✓ Personalização sob medida</span><span>✓ Atendimento direto</span><span>✓ Prazo transparente</span><span>✓ Empresas e equipes</span>
         </div>
+        <section className="signature-section" id="personalizacao">
+ <div className="signature-copy"><span className="eyebrow">INSPIRAÇÃO ESTAMIFY</span><h2>Da camiseta à sua identidade.</h2><p>Imagine sua marca no peito, nas costas ou nas mangas. A criação e a aprovação da arte acontecem diretamente pelo WhatsApp.</p><a className="button button-gold" href={linkWhatsApp("Olá! Quero personalizar camisetas com minha marca.")} target="_blank" rel="noreferrer">Personalizar minha camiseta ↗</a></div>
+ <div className="signature-pair" style={{ display: "block", minWidth: 0, width: "100%" }}>
+            <img src="/estamify-premium/estamify.png" alt="Camiseta Estamify estampada, frente e costas" loading="lazy" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "auto", objectFit: "contain", borderRadius: "18px" }} />
+            <small style={{ display: "block", marginTop: "10px" }}>Imagem ilustrativa de personalização.</small>
+          </div>
+ </section>
         <section className="conversion-panel">
         <div className="quick-quote" id="orcamento">
           <div><span className="eyebrow">ATENDIMENTO DIRETO</span><h2>Orçamento rápido</h2><p>Escolha a peça e a quantidade. Envie sua ideia pelo WhatsApp.</p></div>
           <form onSubmit={(e) => e.preventDefault()}>
             <label>Produto<select value={produtoOrcamento} onChange={(e) => setProdutoOrcamento(e.target.value)}>{PRODUTOS.map((p) => <option key={p.id}>{p.nome}</option>)}</select></label>
-            <label>Quantidade<input type="number" min="20" step="1" required value={quantidadeOrcamento} onChange={(e) => setQuantidadeOrcamento(e.target.value)} /></label>
+            <label>Quantidade<input type="number" min="10" step="1" required value={quantidadeOrcamento} onChange={(e) => setQuantidadeOrcamento(e.target.value)} /></label>
             <label>Técnica de estampa<select value={tecnicaOrcamento} onChange={(e) => setTecnicaOrcamento(e.target.value)}>{["Preciso de orientação", "Silk Screen", "DTF"].map(t => <option key={t}>{t}</option>)}</select></label>
-            {Number.isInteger(Number(quantidadeOrcamento)) && Number(quantidadeOrcamento) >= 20 ? <a className="button button-gold" href={linkWhatsApp(`Olá! Gostaria de um orçamento para ${quantidadeOrcamento} peças de ${produtoOrcamento}. Técnica: ${tecnicaOrcamento}.`)} target="_blank" rel="noreferrer">Pedir orçamento no WhatsApp ↗</a> : <span role="status">Informe pelo menos 20 peças.</span>}
+            {Number.isInteger(Number(quantidadeOrcamento)) && Number(quantidadeOrcamento) >= 10 ? <a className="button button-gold" href={linkWhatsApp(`Olá! Gostaria de um orçamento para ${quantidadeOrcamento} peças de ${produtoOrcamento}. Técnica: ${tecnicaOrcamento}.`)} target="_blank" rel="noreferrer">Pedir orçamento no WhatsApp ↗</a> : <span role="status">Informe pelo menos 10 peças.</span>}
           </form>
           <small>Não tem a arte pronta? Converse com nossa equipe sobre as opções.</small>
         </div>
@@ -845,8 +853,8 @@ function App() {
                               }))
                             }
                             style={{
-                              width: "27px",
-                              height: "27px",
+                              width: "36px",
+                              height: "36px",
                               borderRadius: "50%",
                               backgroundColor: item.valor,
                               border: selecionada
@@ -983,6 +991,7 @@ function App() {
           <div className="technique-grid">
             {TECNICAS.map((tecnica) => (
               <article className="technique-card" key={tecnica.nome}>
+                <img className="tech-photo" src={`/estamify-premium/${tecnica.numero === "01" ? "silk" : "dtf"}.webp`} alt={`Ilustração da técnica ${tecnica.titulo}`} loading="lazy" />
                 <span className="tech-number">{tecnica.numero}</span>
                 <span className="tech-label">{tecnica.nome}</span>
                 <h3>{tecnica.titulo}</h3>
@@ -1034,7 +1043,7 @@ function App() {
             <h2>Vamos tirar sua ideia do papel?</h2>
 
             <p>
-              Trabalhamos com <strong>pedido mínimo de 20 peças</strong>.
+              Trabalhamos com <strong>pedido mínimo de 10 peças</strong>.
               Os preços são informados pelo WhatsApp e variam conforme
               o produto, a quantidade, os tamanhos e a personalização.
               Consulte nossa equipe para receber seu orçamento.
@@ -1044,15 +1053,16 @@ function App() {
           <a
             className="button button-gold"
             href={linkWhatsApp(
-              "Olá! Quero conhecer as opções de produtos personalizados da ESTAMIFY e consultar os preços. Sei que o pedido mínimo é de 20 peças."
+              "Olá! Quero conhecer as opções de produtos personalizados da ESTAMIFY e consultar os preços. Sei que o pedido mínimo é de 10 peças."
             )}
             target="_blank"
             rel="noreferrer"
           >
-            Consultar pelo WhatsApp <span aria-hidden="true">↗</span>
+            Solicitar orçamento pelo WhatsApp <span aria-hidden="true">↗</span>
           </a>
         </section>
 
+        <section className="faq-section" id="faq"><span className="eyebrow">TIRE SUAS DÚVIDAS</span><h2>Perguntas frequentes</h2>{[["Qual é o pedido mínimo?", "Trabalhamos com pedidos a partir de 10 peças."],["Como envio minha arte?", "Envie sua ideia ou arquivo pelo WhatsApp. Alinhamos a arte antes da produção."],["Quais técnicas estão disponíveis?", "Silk Screen e DTF. Orientamos a escolha conforme sua arte e quantidade."],["Qual é o preço e o prazo?", "Informamos valores e prazo de produção no orçamento, conforme o projeto."],["Posso escolher cores e tamanhos?", "Sim. Consulte as opções do catálogo e confirme a disponibilidade pelo WhatsApp."]].map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
         <section className="contact-section reveal" id="contato">
           <span className="eyebrow">FALE COM A ESTAMIFY</span>
           <h2>Tem uma ideia? Vamos personalizar!</h2>
@@ -1080,7 +1090,7 @@ function App() {
       <footer className="footer">
         <a href="#inicio" className="logo">
           <span className="logo-name">
-            ESTA<span>MIFY</span>
+            Estamify<span>.</span>
           </span>
         </a>
 
@@ -1102,7 +1112,7 @@ function App() {
         rel="noreferrer"
         aria-label="Falar com a ESTAMIFY pelo WhatsApp"
       >
-        WhatsApp <span aria-hidden="true">↗</span>
+        Solicitar orçamento pelo WhatsApp <span aria-hidden="true">↗</span>
       </a>
 
       {produtoMedidas && (
