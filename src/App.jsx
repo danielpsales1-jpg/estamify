@@ -1,5 +1,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
 
 const WHATSAPP = "5511927351844";
@@ -1177,6 +1178,7 @@ function App() {
           </div>
         </div>
       )}
+      <Analytics />
     </>
   );
 }
