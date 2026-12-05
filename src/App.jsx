@@ -364,6 +364,9 @@ function App() {
   const [busca, setBusca] = useState("");
   const [progressoScroll, setProgressoScroll] = useState(0);
 
+  const [produtoOrcamento, setProdutoOrcamento] = useState(PRODUTOS[0].nome);
+  const [quantidadeOrcamento, setQuantidadeOrcamento] = useState("20");
+  const [tecnicaOrcamento, setTecnicaOrcamento] = useState("Preciso de orientação");
   const heroRef = useRef(null);
 
   const selecionarVista = useCallback((produtoId, indice) => {
@@ -532,16 +535,18 @@ function App() {
           aria-label="Navegação principal"
         >
           <a href="#inicio" onClick={fecharMenu}>Início</a>
-          <a href="#produtos" onClick={fecharMenu}>Produtos</a>
+          <a href="#produtos" onClick={fecharMenu}>Catálogo</a>
+          <a href="#segmentos" onClick={fecharMenu}>Segmentos</a>
           <a href="#video" onClick={fecharMenu}>Nosso trabalho</a>
           <a href="#tecnicas" onClick={fecharMenu}>Estamparia</a>
           <a href="#sobre" onClick={fecharMenu}>Sobre</a>
           <a
-            href="#contato"
+            href={linkWhatsApp("Olá! Vim pelo site da ESTAMIFY e gostaria de um orçamento.")}
+            target="_blank" rel="noreferrer"
             className="nav-contact"
             onClick={fecharMenu}
           >
-            Fale conosco
+            Orçamento no WhatsApp
           </a>
         </nav>
       </header>
@@ -563,8 +568,8 @@ function App() {
             </h1>
 
             <p>
-              Transforme sua ideia em uma peça exclusiva para sua
-              empresa, equipe ou marca.
+              Camisetas personalizadas para empresas, equipes e eventos.
+              Sua marca em peças feitas para o seu projeto.
             </p>
 
             <div className="hero-actions">
@@ -576,8 +581,9 @@ function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Personalizar minha camiseta <span aria-hidden="true">↗</span>
+                Solicitar orçamento <span aria-hidden="true">↗</span>
               </a>
+              <a className="button button-outline" href="#produtos">Ver catálogo</a>
             </div>
 
             <div className="hero-meta">
@@ -585,6 +591,8 @@ function App() {
                 <span className="dot-gold" aria-hidden="true" />
                 Pedido mínimo de 20 peças
               </span>
+              <span className="hero-meta-item"><span className="dot-gold" aria-hidden="true" />Silk Screen e DTF</span>
+              <span className="hero-meta-item"><span className="dot-gold" aria-hidden="true" />Prazo transparente</span>
             </div>
           </div>
 
@@ -593,6 +601,7 @@ function App() {
               src="/estamify-camisetas-hero.png"
               alt="Camiseta personalizada ESTAMIFY"
               loading="eager"
+              fetchPriority="high"
               onError={(e) => {
                 e.currentTarget.style.display = "none";
               }}
@@ -600,23 +609,24 @@ function App() {
           </div>
         </section>
 
-        <section className="intro-section reveal" id="sobre">
-          <span className="eyebrow">QUEM SOMOS</span>
+        <div className="trust-strip">
+          <span>✓ Personalização sob medida</span><span>✓ Atendimento direto</span><span>✓ Prazo transparente</span><span>✓ Empresas e equipes</span>
+        </div>
+        <section className="conversion-panel">
+        <div className="quick-quote" id="orcamento">
+          <div><span className="eyebrow">ATENDIMENTO DIRETO</span><h2>Orçamento rápido</h2><p>Escolha a peça e a quantidade. Envie sua ideia pelo WhatsApp.</p></div>
+          <form onSubmit={(e) => e.preventDefault()}>
+            <label>Produto<select value={produtoOrcamento} onChange={(e) => setProdutoOrcamento(e.target.value)}>{PRODUTOS.map((p) => <option key={p.id}>{p.nome}</option>)}</select></label>
+            <label>Quantidade<input type="number" min="20" step="1" required value={quantidadeOrcamento} onChange={(e) => setQuantidadeOrcamento(e.target.value)} /></label>
+            <label>Técnica de estampa<select value={tecnicaOrcamento} onChange={(e) => setTecnicaOrcamento(e.target.value)}>{["Preciso de orientação", "Silk Screen", "DTF"].map(t => <option key={t}>{t}</option>)}</select></label>
+            {Number.isInteger(Number(quantidadeOrcamento)) && Number(quantidadeOrcamento) >= 20 ? <a className="button button-gold" href={linkWhatsApp(`Olá! Gostaria de um orçamento para ${quantidadeOrcamento} peças de ${produtoOrcamento}. Técnica: ${tecnicaOrcamento}.`)} target="_blank" rel="noreferrer">Pedir orçamento no WhatsApp ↗</a> : <span role="status">Informe pelo menos 20 peças.</span>}
+          </form>
+          <small>Não tem a arte pronta? Converse com nossa equipe sobre as opções.</small>
+        </div>
 
-          <h2>Sua ideia merece uma identidade própria.</h2>
-
-          <p>
-            A ESTAMIFY transforma ideias em peças personalizadas.
-            Trabalhamos com camisetas, baby looks, polos, moletons,
-            dry fit e uniformes, oferecendo opções para empresas,
-            equipes, eventos e marcas.
-
-            Aqui você conhece nossos modelos e encontra a peça ideal
-            para representar sua identidade. Você escolhe, personaliza
-            e nós cuidamos da produção.
-          </p>
-        </section>
-
+<div className="segments" id="segmentos"><h2>Atendemos diversos segmentos</h2><p>Encontre a solução para sua equipe.</p><div className="segment-grid">{[["Empresas", "Uniformes", "M3 21V5h12v16M15 11h6v10M7 9h4M7 13h4M7 17h4"],["Igrejas", "Ministérios", "M3 21h18V11l-9-6-9 6zM12 1v6M9 3h6M10 21v-6h4v6"],["Restaurantes", "Bares", "M5 3v7q0 3 3 3t3-3V3M8 3v18M19 3q-5 4-5 10h5v8z"],["Academias", "Esportes", "M3 8v8M7 5v14M17 5v14M21 8v8M7 12h10"],["Eventos", "Equipes", "M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M8 15h8"],["Escolas", "Formaturas", "M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"]].map(([nome, detalhe, path]) => <a key={nome} href={linkWhatsApp(`Olá! Gostaria de um orçamento de peças personalizadas para ${nome.toLowerCase()}.`)} target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path}/></svg><strong>{nome}</strong><small>{detalhe}</small></a>)}</div></div>
+</section>
+<section className="catalog-preview" aria-label="Atalhos do catálogo"><div className="preview-heading"><div><h2>Nosso catálogo</h2><p>Escolha o modelo ideal para seu projeto.</p></div><a href="#produtos" onClick={() => {setCategoriaAtiva("Todos");setBusca("");}}>Ver catálogo completo →</a></div><div className="preview-grid">{[...PRODUTOS].sort((a,b) => ["camisetas","polo","dry-fit","moletom-gorro","moletom-sem-gorro","manga-longa","baby-look","camisetas-infantis"].indexOf(a.id)-["camisetas","polo","dry-fit","moletom-gorro","moletom-sem-gorro","manga-longa","baby-look","camisetas-infantis"].indexOf(b.id)).map(p => <a key={p.id} href="#produtos" onClick={() => {setCategoriaAtiva("Todos");setBusca(p.nome);}}><div className="preview-image"><ImagemProduto basePath={p.vistas[0].src} alt={p.nome} loading="lazy" /></div><strong>{p.nome}</strong></a>)}</div></section>
         <section
           className="products-section reveal is-visible"
           id="produtos"
@@ -772,7 +782,7 @@ function App() {
                         gap: "8px",
                         padding: "14px 18px 6px",
                         margin: 0,
-                        backgroundColor: "#171717",
+                        backgroundColor: "#f8f2e9",
                       }}
                     >
                       {produto.vistas.map((vista, indice) => {
@@ -799,7 +809,7 @@ function App() {
                     <div
                       className="product-colors"
                       style={{
-                        backgroundColor: "#171717",
+                        backgroundColor: "#f8f2e9",
                         padding: "14px 18px",
                         display: "flex",
                         alignItems: "center",
@@ -809,7 +819,7 @@ function App() {
                     >
                       <span
                         style={{
-                          color: "#c9c1b5",
+                          color: "#625347",
                           fontSize: "0.75rem",
                           width: "100%",
                           marginBottom: "2px",
@@ -856,7 +866,7 @@ function App() {
 
                       <span
                         style={{
-                          color: "#c9c1b5",
+                          color: "#625347",
                           fontSize: "0.75rem",
                           marginLeft: "4px",
                         }}
@@ -915,6 +925,23 @@ function App() {
           </p>
         </section>
 
+        <section className="intro-section reveal" id="sobre">
+          <span className="eyebrow">QUEM SOMOS</span>
+
+          <h2>Sua ideia merece uma identidade própria.</h2>
+
+          <p>
+            A ESTAMIFY transforma ideias em peças personalizadas.
+            Trabalhamos com camisetas, baby looks, polos, moletons,
+            dry fit e uniformes, oferecendo opções para empresas,
+            equipes, eventos e marcas.
+
+            Aqui você conhece nossos modelos e encontra a peça ideal
+            para representar sua identidade. Você escolhe, personaliza
+            e nós cuidamos da produção.
+          </p>
+        </section>
+
         <section className="video-section reveal" id="video">
           <div className="section-heading">
             <div>
@@ -933,7 +960,7 @@ function App() {
               src="/video.mp4"
               controls
               playsInline
-              preload="metadata"
+              preload="none"
             >
               Seu navegador não conseguiu reproduzir este vídeo.
             </video>
