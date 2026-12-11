@@ -2,6 +2,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import "./App.css";
+import AdminDashboard from "./admin/AdminDashboard.jsx";
+import SegmentLandingPage, { SEGMENT_PAGES } from "./components/SegmentLandingPage.jsx";
+import {
+  captureAttribution,
+  getLgpdConsent,
+  setLgpdConsent,
+  trackEvent,
+} from "./lib/tracking.js";
+import { readLocalCollection } from "./lib/storageClient.js";
 
 const WHATSAPP = "5511927351844";
 
@@ -355,6 +364,57 @@ const ETAPAS = [
 ===================================================== */
 
 function App() {
+  const [currentPath, setCurrentPath] = useState(() =>
+    typeof window !== "undefined" ? window.location.pathname : "/"
+  );
+  const [lgpdBannerVisible, setLgpdBannerVisible] = useState(() =>
+    typeof window !== "undefined" ? !getLgpdConsent() : false
+  );
+  const realReviews = useMemo(() => readLocalCollection("reviews", []), []);
+
+  const navigateTo = useCallback((path) => {
+    if (typeof window === "undefined") return;
+    window.history.pushState({}, "", path);
+    setCurrentPath(path);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  useEffect(() => {
+    const onPop = () => setCurrentPath(window.location.pathname);
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    captureAttribution();
+    const startTime = Date.now();
+    trackEvent("page_view", { path: currentPath });
+
+    const onWhatsAppClick = (e) => {
+      const anchor = e.target?.closest?.("a");
+      if (anchor && anchor.href && anchor.href.includes("wa.me/")) {
+        trackEvent("whatsapp_click", {
+          path: currentPath,
+          label: anchor.textContent?.trim().slice(0, 80) || "WhatsApp CTA",
+        });
+      }
+    };
+
+    const onLeave = () => {
+      const durationSec = Math.round((Date.now() - startTime) / 1000);
+      if (durationSec > 1) {
+        trackEvent("session_duration", { path: currentPath, durationSec }, { useBeacon: true });
+      }
+    };
+
+    document.addEventListener("click", onWhatsAppClick);
+    window.addEventListener("pagehide", onLeave);
+    return () => {
+      document.removeEventListener("click", onWhatsAppClick);
+      window.removeEventListener("pagehide", onLeave);
+    };
+  }, [currentPath]);
+
   const [menuAberto, setMenuAberto] = useState(false);
   const [produtoMedidas, setProdutoMedidas] = useState(null);
   const [tamanhoSelecionado, setTamanhoSelecionado] = useState("M");
@@ -374,6 +434,7 @@ function App() {
       ...anterior,
       [produtoId]: indice,
     }));
+    trackEvent("product_view", { product: produtoId, label: `vista_${indice}` });
   }, []);
 
   const abrirModalMedidas = useCallback((produto) => {
@@ -501,6 +562,19 @@ function App() {
   };
 
   const fecharMenu = () => setMenuAberto(false);
+
+  if (currentPath.startsWith("/admin")) {
+    return <AdminDashboard onNavigatePublic={() => navigateTo("/")} />;
+  }
+
+  if (SEGMENT_PAGES[currentPath]) {
+    return (
+      <>
+        <SegmentLandingPage path={currentPath} onGoHome={() => navigateTo("/")} />
+        <Analytics />
+      </>
+    );
+  }
 
   return (
     <>
@@ -1098,10 +1172,71 @@ function App() {
           SUA ARTE. SEU ESTILO. • Personalização que representa sua marca.
         </p>
 
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", fontSize: "0.82rem", color: "#a6a097", margin: "8px 0" }}>
+          <a href="/empresas" onClick={(e) => { e.preventDefault(); navigateTo("/empresas"); }}>Empresas</a>
+          <a href="/escolas" onClick={(e) => { e.preventDefault(); navigateTo("/escolas"); }}>Escolas</a>
+          <a href="/eventos" onClick={(e) => { e.preventDefault(); navigateTo("/eventos"); }}>Eventos</a>
+          <a href="/igrejas" onClick={(e) => { e.preventDefault(); navigateTo("/igrejas"); }}>Igrejas</a>
+          <a href="/equipes-esportivas" onClick={(e) => { e.preventDefault(); navigateTo("/equipes-esportivas"); }}>Equipes Esportivas</a>
+          <a href="/admin" onClick={(e) => { e.preventDefault(); navigateTo("/admin"); }}>Painel Admin</a>
+        </div>
+
         <span>
           © {new Date().getFullYear()} ESTAMIFY. Todos os direitos reservados.
         </span>
       </footer>
+
+      {realReviews.length > 0 && (
+        <section style={{ padding: "24px 6%", maxWidth: 1100, margin: "0 auto" }}>
+          <span className="eyebrow">AVALIAÇÕES VERIFICADAS</span>
+          <h2>O que nossos clientes dizem</h2>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+            {realReviews.slice(0, 4).map((rev) => (
+              <div key={rev.id} style={{ background: "#1e1e1e", border: "1px solid rgba(210,177,141,0.18)", borderRadius: 12, padding: 16 }}>
+                <div style={{ color: "#d2b18d", marginBottom: 6 }}>{"★".repeat(Math.max(1, Math.min(5, rev.rating || 5)))}</div>
+                <p style={{ fontSize: "0.9rem", margin: "0 0 8px" }}>"{rev.text}"</p>
+                <small style={{ color: "#a6a097" }}>{rev.author}{rev.company ? ` • ${rev.company}` : ""}</small>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {lgpdBannerVisible && (
+        <div
+          role="dialog"
+          aria-label="Aviso de Privacidade LGPD"
+          style={{
+            position: "fixed",
+            bottom: 16,
+            left: 16,
+            maxWidth: 360,
+            background: "#1e1e1e",
+            border: "1px solid rgba(210,177,141,0.35)",
+            borderRadius: 12,
+            padding: "12px 14px",
+            zIndex: 1300,
+            fontSize: "0.8rem",
+            color: "#d8d2c9",
+            boxShadow: "0 10px 30px rgba(0,0,0,0.45)",
+          }}
+        >
+          Utilizamos cookies e métricas anônimas (LGPD) para melhorar sua navegação e atendimento.
+          <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+            <button
+              type="button"
+              className="button button-gold"
+              style={{ padding: "5px 12px", fontSize: "0.78rem" }}
+              onClick={() => {
+                setLgpdConsent("accepted");
+                setLgpdBannerVisible(false);
+              }}
+            >
+              Entendi
+            </button>
+          </div>
+        </div>
+      )}
 
       <a
         className="floating-whatsapp"
