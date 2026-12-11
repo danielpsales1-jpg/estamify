@@ -161,8 +161,20 @@ export default function ProductionModule({ orders = [], onSaveOrders }) {
                       <span className="pill">{o.deliveryType || "Retirada"}</span>
                     </td>
                     <td>
-                      <button type="button" className="btn-outline" style={{ padding: "4px 8px", fontSize: "0.75rem" }} onClick={() => setSelectedOrderId(o.id)}>
+                      <button type="button" className="btn-outline" style={{ padding: "4px 8px", fontSize: "0.75rem", marginRight: 6 }} onClick={() => setSelectedOrderId(o.id)}>
                         Ver ({(o.history || []).length})
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-danger"
+                        style={{ padding: "4px 8px", fontSize: "0.74rem" }}
+                        onClick={() => {
+                          if (window.confirm(`Excluir pedido ${o.id}?`)) {
+                            onSaveOrders(orders.filter((x) => x.id !== o.id));
+                          }
+                        }}
+                      >
+                        ×
                       </button>
                     </td>
                   </tr>

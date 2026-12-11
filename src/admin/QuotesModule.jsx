@@ -271,6 +271,17 @@ export default function QuotesModule({
                           Aprovar Pedido
                         </button>
                       )}
+                      <button
+                        type="button"
+                        className="btn-danger"
+                        onClick={() => {
+                          if (window.confirm(`Excluir orçamento ${q.id}?`)) {
+                            onSaveQuotes(quotes.filter((x) => x.id !== q.id));
+                          }
+                        }}
+                      >
+                        Excluir
+                      </button>
                     </td>
                   </tr>
                 ))}

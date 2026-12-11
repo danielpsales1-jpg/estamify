@@ -235,8 +235,20 @@ export default function FinanceModule({
                     <td>{f.installment || "1/1"}</td>
                     <td><strong>{brl(f.amount)}</strong></td>
                     <td>
-                      <button type="button" className="btn-outline" style={{ padding: "4px 8px", fontSize: "0.76rem" }} onClick={() => toggleStatus(f.id)}>
+                      <button type="button" className="btn-outline" style={{ padding: "4px 8px", fontSize: "0.76rem", marginRight: 6 }} onClick={() => toggleStatus(f.id)}>
                         {f.status}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-danger"
+                        style={{ padding: "4px 8px", fontSize: "0.74rem" }}
+                        onClick={() => {
+                          if (window.confirm(`Excluir lançamento "${f.description}"?`)) {
+                            onSaveFinance(financeEntries.filter((x) => x.id !== f.id));
+                          }
+                        }}
+                      >
+                        ×
                       </button>
                     </td>
                   </tr>

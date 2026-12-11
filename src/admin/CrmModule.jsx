@@ -374,6 +374,17 @@ export default function CrmModule({
                         <button type="button" className="btn-gold" onClick={() => onOpenQuoteForLead(lead)}>
                           Orçar
                         </button>
+                        <button
+                          type="button"
+                          className="btn-danger"
+                          onClick={() => {
+                            if (window.confirm(`Excluir contato ${lead.name}?`)) {
+                              onSaveLeads(leads.filter((x) => x.id !== lead.id));
+                            }
+                          }}
+                        >
+                          Excluir
+                        </button>
                       </td>
                     </tr>
                   );
