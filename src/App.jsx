@@ -6,6 +6,7 @@ import AdminDashboard from "./admin/AdminDashboard.jsx";
 import SegmentLandingPage, { SEGMENT_PAGES } from "./components/SegmentLandingPage.jsx";
 import {
   captureAttribution,
+  getAttribution,
   getLgpdConsent,
   setLgpdConsent,
   trackEvent,
@@ -425,8 +426,10 @@ function App() {
   const [progressoScroll, setProgressoScroll] = useState(0);
 
   const [produtoOrcamento, setProdutoOrcamento] = useState(PRODUTOS[0].nome);
-  const [quantidadeOrcamento, setQuantidadeOrcamento] = useState("10");
+  const [quantidadeOrcamento, setQuantidadeOrcamento] = useState("20");
   const [tecnicaOrcamento, setTecnicaOrcamento] = useState("Preciso de orientação");
+  const [leadForm, setLeadForm] = useState({ name: "", phone: "", company: "", notes: "" });
+  const [leadStatus, setLeadStatus] = useState("");
   const heroRef = useRef(null);
 
   const selecionarVista = useCallback((produtoId, indice) => {
@@ -1108,6 +1111,166 @@ function App() {
                 <p>{etapa.texto}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="benefits-section reveal" id="segmentos">
+          <span className="eyebrow">ATENDIMENTO ESPECIALIZADO</span>
+          <h2>Soluções sob medida para o seu segmento</h2>
+
+          <div className="benefits-grid">
+            {[
+              { path: "/empresas", titulo: "Empresas & Uniformes", texto: "Camisetas, Polos e Manga Longa para equipes e atendimento." },
+              { path: "/escolas", titulo: "Escolas & Formaturas", texto: "Grade infantil e adulto, terceirão, eventos e moletons." },
+              { path: "/eventos", titulo: "Eventos & Feiras", texto: "Produção ágil para staffs, ações promocionais e brindes." },
+              { path: "/igrejas", titulo: "Igrejas & Ministérios", texto: "Camisetas confortáveis para congressos, retiros e grupos." },
+              { path: "/equipes-esportivas", titulo: "Equipes Esportivas", texto: "Dry Fit leve e resistente para times e academias." },
+            ].map((seg) => (
+              <a
+                key={seg.path}
+                href={seg.path}
+                className="benefit"
+                style={{ textDecoration: "none", display: "block" }}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateTo(seg.path);
+                }}
+              >
+                <span style={{ color: "#d2b18d" }}>VER SOLUÇÃO ↗</span>
+                <h3>{seg.titulo}</h3>
+                <p>{seg.texto}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="order-section reveal" id="orcamento-rapido">
+          <div style={{ width: "100%", maxWidth: 820, margin: "0 auto" }}>
+            <span className="eyebrow">ORÇAMENTO RÁPIDO</span>
+            <h2>Receba sua proposta comercial personalizada</h2>
+            <p style={{ color: "#d8d2c9", marginBottom: 18 }}>
+              Preencha os dados abaixo para registrar seu atendimento com nossa equipe e abrir o WhatsApp já com seu pedido estruturado (pedido mínimo comercial: 20 peças).
+            </p>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setLeadStatus("Registrando atendimento...");
+                const attr = getAttribution();
+                const originLabel = attr.ref
+                  ? `Parceiro (${attr.ref})`
+                  : attr.gclid
+                    ? "Google Ads"
+                    : attr.utmSource
+                      ? `${attr.utmSource}${attr.utmMedium ? ` / ${attr.utmMedium}` : ""}`
+                      : "Site Público";
+
+                try {
+                  await fetch("/api/lead-capture", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      ...leadForm,
+                      productInterest: produtoOrcamento,
+                      quantity: Number(quantidadeOrcamento || 20),
+                      technique: tecnicaOrcamento,
+                      origin: originLabel,
+                    }),
+                  });
+                } catch {
+                  // continua para WhatsApp
+                }
+
+                trackEvent("whatsapp_click", {
+                  path: currentPath,
+                  product: produtoOrcamento,
+                  label: "formulario_orcamento_rapido",
+                });
+
+                const msg = `Olá! Sou *${leadForm.name}*${leadForm.company ? ` (${leadForm.company})` : ""}. Quero um orçamento de *${quantidadeOrcamento} peças* de *${produtoOrcamento}* (técnica: ${tecnicaOrcamento}).${leadForm.notes ? ` Detalhes: ${leadForm.notes}` : ""}`;
+                setLeadStatus("Solicitação registrada! Abrindo WhatsApp...");
+                window.open(linkWhatsApp(msg), "_blank", "noreferrer");
+              }}
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
+                gap: 12,
+                textAlign: "left",
+                background: "#1e1e1e",
+                padding: 20,
+                borderRadius: 14,
+                border: "1px solid rgba(210,177,141,0.22)",
+              }}
+            >
+              <div>
+                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Seu nome *</label>
+                <input
+                  required
+                  value={leadForm.name}
+                  onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
+                  placeholder="Ex: Maria Souza"
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
+                />
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>WhatsApp *</label>
+                <input
+                  required
+                  value={leadForm.phone}
+                  onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
+                  placeholder="(11) 99999-9999"
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
+                />
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Empresa / Evento</label>
+                <input
+                  value={leadForm.company}
+                  onChange={(e) => setLeadForm({ ...leadForm, company: e.target.value })}
+                  placeholder="Opcional"
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
+                />
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Produto</label>
+                <select
+                  value={produtoOrcamento}
+                  onChange={(e) => setProdutoOrcamento(e.target.value)}
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
+                >
+                  {PRODUTOS.map((p) => (
+                    <option key={p.id} value={p.nome}>{p.nome}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Quantidade (mín. 20)</label>
+                <input
+                  type="number"
+                  min="20"
+                  value={quantidadeOrcamento}
+                  onChange={(e) => setQuantidadeOrcamento(e.target.value)}
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
+                />
+              </div>
+              <div>
+                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Técnica</label>
+                <select
+                  value={tecnicaOrcamento}
+                  onChange={(e) => setTecnicaOrcamento(e.target.value)}
+                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
+                >
+                  <option value="Preciso de orientação">Preciso de orientação</option>
+                  <option value="Silk Screen">Silk Screen</option>
+                  <option value="DTF">DTF</option>
+                </select>
+              </div>
+              <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 6 }}>
+                <span style={{ fontSize: "0.84rem", color: "#d2b18d" }}>{leadStatus}</span>
+                <button type="submit" className="button button-gold">
+                  Solicitar Orçamento no WhatsApp ↗
+                </button>
+              </div>
+            </form>
           </div>
         </section>
 
