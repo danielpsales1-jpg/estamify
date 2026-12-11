@@ -11,10 +11,10 @@ export const SEGMENT_PAGES = {
     highlights: [
       "Padronização visual para equipes comerciais, lojas e indústrias",
       "Opções em algodão, Baby Look feminina e Polo corporativa",
-      "Atendimento direto em Mogi das Cruzes, Alto Tietê e envio para todo o Brasil",
+      "Pedido mínimo de 20 peças com entrega em Mogi, Alto Tietê e todo o Brasil",
     ],
     whatsappMsg:
-      "Olá! Vim pela página de Empresas da ESTAMIFY e gostaria de um orçamento de uniformes personalizados.",
+      "Olá! Vim pela página de Empresas da ESTAMIFY e gostaria de um orçamento de uniformes personalizados (pedido mínimo 20 peças).",
   },
   "/escolas": {
     eyebrow: "ESCOLAS & FORMATURAS",
@@ -24,10 +24,10 @@ export const SEGMENT_PAGES = {
     highlights: [
       "Grade completa infantil e adulto para toda a escola",
       "DTF com cores vivas para artes criativas ou Silk Screen para grandes tiragens",
-      "Acompanhamento transparente de arte e prazo de entrega",
+      "Acompanhamento transparente de arte e prazo de entrega (mínimo 20 peças)",
     ],
     whatsappMsg:
-      "Olá! Vim pela página de Escolas da ESTAMIFY e quero orçar camisetas personalizadas para turma/evento escolar.",
+      "Olá! Vim pela página de Escolas da ESTAMIFY e quero orçar camisetas personalizadas para turma/evento escolar (mínimo 20 peças).",
   },
   "/eventos": {
     eyebrow: "EVENTOS & PROMOCIONAL",
@@ -37,10 +37,10 @@ export const SEGMENT_PAGES = {
     highlights: [
       "Estampa frente, costas e mangas conforme o projeto do evento",
       "Alta definição de logotipos em Silk Screen ou DTF",
-      "Atendimento ágil via WhatsApp para fechar grade e prazo",
+      "Atendimento ágil via WhatsApp para fechar grade e prazo (mínimo 20 peças)",
     ],
     whatsappMsg:
-      "Olá! Vim pela página de Eventos da ESTAMIFY e preciso de orçamento de camisetas para um evento.",
+      "Olá! Vim pela página de Eventos da ESTAMIFY e preciso de orçamento de camisetas para um evento (mínimo 20 peças).",
   },
   "/igrejas": {
     eyebrow: "IGREJAS & MINISTÉRIOS",
@@ -50,10 +50,10 @@ export const SEGMENT_PAGES = {
     highlights: [
       "Conforto e excelente caimento para eventos de dia inteiro",
       "Cores variadas para diferenciar equipes e ministérios",
-      "Orçamento claro e atendimento próximo pelo WhatsApp",
+      "Orçamento claro e atendimento próximo pelo WhatsApp (mínimo 20 peças)",
     ],
     whatsappMsg:
-      "Olá! Vim pela página de Igrejas da ESTAMIFY e gostaria de orçar camisetas para congresso/ministério.",
+      "Olá! Vim pela página de Igrejas da ESTAMIFY e gostaria de orçar camisetas para congresso/ministério (mínimo 20 peças).",
   },
   "/equipes-esportivas": {
     eyebrow: "EQUIPES ESPORTIVAS & ACADEMIAS",
@@ -63,10 +63,10 @@ export const SEGMENT_PAGES = {
     highlights: [
       "Tecido Dry Fit leve e confortável para treinos e competições",
       "Personalização nítida de escudos, patrocinadores e nomes",
-      "Atendimento para equipes de Mogi das Cruzes, região e todo o país",
+      "Atendimento para equipes de Mogi das Cruzes, região e todo o país (mínimo 20 peças)",
     ],
     whatsappMsg:
-      "Olá! Vim pela página de Equipes Esportivas da ESTAMIFY e quero orçar camisetas Dry Fit personalizadas.",
+      "Olá! Vim pela página de Equipes Esportivas da ESTAMIFY e quero orçar camisetas Dry Fit personalizadas (mínimo 20 peças).",
   },
 };
 
@@ -77,8 +77,12 @@ export default function SegmentLandingPage({ path, onGoHome }) {
   const waUrl = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(data.whatsappMsg)}`;
 
   return (
-    <div style={{ minHeight: "100svh", background: "#171717", color: "#f5f3ef", padding: "32px 6%" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 40 }}>
+    <div style={{ minHeight: "100svh", background: "var(--bg)", color: "var(--text)" }}>
+      <div className="top-strip">
+        Produção sob encomenda • Silk Screen &amp; DTF • Pedido mínimo 20 peças • Mogi das Cruzes &amp; envio nacional
+      </div>
+
+      <header className="navbar">
         <a
           href="/"
           onClick={(e) => {
@@ -87,35 +91,31 @@ export default function SegmentLandingPage({ path, onGoHome }) {
           }}
           className="logo"
         >
-          <span className="logo-name">
+          <span className="logo-mark" aria-hidden="true">E</span>
+          <span>
             Estamify<span>.</span>
           </span>
         </a>
-        <button type="button" className="button button-outline" onClick={onGoHome}>
-          ← Voltar ao catálogo completo
+        <button type="button" className="button button-outline button-sm" onClick={onGoHome}>
+          ← Catálogo Completo
         </button>
       </header>
 
-      <main style={{ maxWidth: 860, margin: "0 auto" }}>
-        <span className="eyebrow">{data.eyebrow}</span>
-        <h1 style={{ fontSize: "clamp(1.8rem, 4vw, 2.7rem)", lineHeight: 1.15, marginTop: 8 }}>
+      <main className="section-wrap" style={{ maxWidth: 960 }}>
+        <div className="hero-pill">
+          <span className="authority-dot" aria-hidden="true" />
+          {data.eyebrow}
+        </div>
+        <h1 style={{ fontSize: "clamp(2rem, 4.2vw, 3.1rem)", lineHeight: 1.1, marginBottom: 18 }}>
           {data.title}
         </h1>
-        <p style={{ color: "#d8d2c9", fontSize: "1.08rem", lineHeight: 1.65 }}>{data.description}</p>
+        <p style={{ color: "var(--text-soft)", fontSize: "1.08rem", lineHeight: 1.65, marginBottom: 28 }}>
+          {data.description}
+        </p>
 
-        <div
-          style={{
-            background: "#1e1e1e",
-            border: "1px solid rgba(210,177,141,0.22)",
-            borderRadius: 16,
-            padding: 24,
-            margin: "28px 0",
-          }}
-        >
-          <h2 style={{ marginTop: 0, fontSize: "1.15rem", color: "#d2b18d" }}>
-            Por que fazer com a Estamify?
-          </h2>
-          <ul style={{ paddingLeft: 20, lineHeight: 1.8 }}>
+        <div className="process-step-pro" style={{ marginBottom: 28 }}>
+          <span className="eyebrow">DIFERENCIAIS DO SEGMENTO</span>
+          <ul style={{ paddingLeft: 20, margin: "8px 0 0", lineHeight: 1.85, color: "var(--text-soft)" }}>
             {data.highlights.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -133,7 +133,7 @@ export default function SegmentLandingPage({ path, onGoHome }) {
             Solicitar orçamento pelo WhatsApp ↗
           </a>
           <button type="button" className="button button-outline" onClick={onGoHome}>
-            Ver todos os produtos
+            Ver catálogo de peças
           </button>
         </div>
       </main>

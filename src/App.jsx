@@ -19,7 +19,7 @@ const linkWhatsApp = (mensagem) =>
   `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
 
 const mensagemProduto = (produto) =>
-  `Olá! Vim pelo site da ESTAMIFY e tenho interesse em *${produto}*. Gostaria de conhecer as opções de personalização e consultar os preços. Sei que o pedido mínimo é de 10 peças.`;
+  `Olá! Vim pelo site da ESTAMIFY e tenho interesse em *${produto}*. Gostaria de conhecer as opções de personalização e consultar os preços. Sei que o pedido mínimo é de 20 peças.`;
 
 const CATEGORIAS = [
   "Todos",
@@ -587,186 +587,156 @@ function App() {
         aria-hidden="true"
       />
 
+      <div className="top-strip">
+        Produção sob encomenda • Silk Screen &amp; DTF • Pedido mínimo 20 peças • Mogi das Cruzes &amp; envio nacional
+      </div>
+
       <header className="navbar">
         <a href="#inicio" className="logo" onClick={fecharMenu}>
-          <span className="logo-name">
+          <span className="logo-mark" aria-hidden="true">E</span>
+          <span>
             Estamify<span>.</span>
           </span>
-          <span className="logo-tag">Sua arte • Seu estilo</span>
         </a>
-
-        <button
-          type="button"
-          className="menu-toggle"
-          onClick={() => setMenuAberto((prev) => !prev)}
-          aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={menuAberto}
-          aria-controls="menu-principal"
-        >
-          {menuAberto ? "✕" : "☰"}
-        </button>
 
         <nav
           id="menu-principal"
-          className={menuAberto ? "nav-links open" : "nav-links"}
+          className={menuAberto ? "nav-links open-mobile" : "nav-links"}
           aria-label="Navegação principal"
         >
-          <a href="#inicio" onClick={fecharMenu}>Início</a>
           <a href="#produtos" onClick={fecharMenu}>Catálogo</a>
+          <a href="#tecnicas" onClick={fecharMenu}>Silk &amp; DTF</a>
           <a href="#segmentos" onClick={fecharMenu}>Segmentos</a>
-          <a href="#video" onClick={fecharMenu}>Nosso trabalho</a>
-          <a href="#tecnicas" onClick={fecharMenu}>Estamparia</a>
-          <a href="#sobre" onClick={fecharMenu}>Sobre</a>
+          <a href="#como-funciona" onClick={fecharMenu}>Processo</a>
           <a href="#faq" onClick={fecharMenu}>Dúvidas</a>
-          <a
-            href={linkWhatsApp("Olá! Vim pelo site da ESTAMIFY e gostaria de um orçamento.")}
-            target="_blank" rel="noreferrer"
-            className="nav-contact"
-            onClick={fecharMenu}
-          >
-            Orçamento no WhatsApp
-          </a>
         </nav>
+
+        <div className="nav-actions">
+          <a href="#orcamento-rapido" className="button button-outline button-sm">
+            Orçamento Rápido
+          </a>
+          <a
+            href={linkWhatsApp("Olá! Vim pelo site da ESTAMIFY e gostaria de solicitar um orçamento (pedido mínimo 20 peças).")}
+            target="_blank"
+            rel="noreferrer"
+            className="button button-gold button-sm"
+          >
+            WhatsApp ↗
+          </a>
+          <button
+            type="button"
+            className="menu-toggle"
+            onClick={() => setMenuAberto((prev) => !prev)}
+            aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={menuAberto}
+            aria-controls="menu-principal"
+          >
+            {menuAberto ? "✕" : "☰ Menu"}
+          </button>
+        </div>
       </header>
 
       <main>
         <section
-          className="hero hero-showcase"
+          className="hero-pro"
           id="inicio"
           ref={heroRef}
           onMouseMove={handleHeroMouseMove}
         >
-          <div className="hero-content">
-            <span className="eyebrow">ESTAMPARIA PROFISSIONAL · A PARTIR DE 10 PEÇAS</span>
+          <div className="hero-grid">
+            <div>
+              <div className="hero-pill">
+                <span className="authority-dot" aria-hidden="true" />
+                ESTAMPARIA TÊXTIL B2B &amp; MARCAS • MOGI DAS CRUZES
+              </div>
 
-            <h1>
-              Sua marca,
-              <br />
-              <span>sua identidade.</span>
-            </h1>
+              <h1>
+                Camisetas personalizadas que elevam <span>sua marca.</span>
+              </h1>
 
-            <p>
-              Camisetas personalizadas para empresas, equipes e eventos.
-              Sua marca em peças feitas para o seu projeto.
-            </p>
+              <p className="hero-lead">
+                Produção profissional em Silk Screen e DTF para empresas, marcas autorais,
+                escolas, igrejas e eventos. Caimento impecável, aprovação digital da arte
+                e prazo transparente do início à entrega.
+              </p>
 
-            <div className="hero-actions">
-              <a
-                className="button button-gold"
-                href={linkWhatsApp(
-                  "Olá! Vim pelo site da ESTAMIFY e quero personalizar camisetas. Gostaria de consultar as opções e os preços. Sei que o pedido mínimo é de 10 peças."
-                )}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Solicitar orçamento <span aria-hidden="true">↗</span>
-              </a>
-              <a className="button button-outline" href="#produtos">Ver catálogo</a>
+              <div className="hero-ctas">
+                <a className="button button-gold" href="#orcamento-rapido">
+                  Solicitar Orçamento Personalizado ↗
+                </a>
+                <a className="button button-outline" href="#produtos">
+                  Explorar Catálogo ({PRODUTOS.length} modelos)
+                </a>
+              </div>
+
+              <div className="hero-specs">
+                <div className="hero-spec-item">
+                  <strong>20 peças</strong>
+                  <span>Pedido mínimo comercial</span>
+                </div>
+                <div className="hero-spec-item">
+                  <strong>Silk &amp; DTF</strong>
+                  <span>Alta definição e durabilidade</span>
+                </div>
+                <div className="hero-spec-item">
+                  <strong>100% Direto</strong>
+                  <span>Atendimento via WhatsApp</span>
+                </div>
+              </div>
             </div>
 
-            <div className="hero-meta">
-              <span className="hero-meta-item">
-                <span className="dot-gold" aria-hidden="true" />
-                Pedido mínimo de 10 peças
-              </span>
-              <span className="hero-meta-item"><span className="dot-gold" aria-hidden="true" />Silk Screen e DTF</span>
-              <span className="hero-meta-item"><span className="dot-gold" aria-hidden="true" />Prazo transparente</span>
+            <div className="hero-visual-card">
+              <img
+                src="/estamify-premium/hero.webp"
+                alt="Peças personalizadas Estamify para marcas e empresas"
+                loading="eager"
+                fetchPriority="high"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+              <div className="hero-floating-badge">
+                <div>
+                  <strong>Estamify Atelier</strong>
+                  <br />
+                  <span>Frente, costas e mangas sob medida</span>
+                </div>
+                <span style={{ color: "#d2b18d", fontWeight: 700 }}>P ao G1 • Infantil</span>
+              </div>
             </div>
-          </div>
-
-          <div className="hero-visual hero-shirt-visual">
-            <img
-              src="/estamify-premium/hero.webp"
-              alt="Ilustração de modelos vestindo camisetas Estamify"
-              loading="eager"
-              fetchPriority="high"
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
-            />
           </div>
         </section>
 
-        <div className="trust-strip">
-          <span>✓ Personalização sob medida</span><span>✓ Atendimento direto</span><span>✓ Prazo transparente</span><span>✓ Empresas e equipes</span>
-        </div>
-        <section className="signature-section" id="personalizacao">
- <div className="signature-copy"><span className="eyebrow">INSPIRAÇÃO ESTAMIFY</span><h2>Da camiseta à sua identidade.</h2><p>Imagine sua marca no peito, nas costas ou nas mangas. A criação e a aprovação da arte acontecem diretamente pelo WhatsApp.</p><a className="button button-gold" href={linkWhatsApp("Olá! Quero personalizar camisetas com minha marca.")} target="_blank" rel="noreferrer">Personalizar minha camiseta ↗</a></div>
- <div className="signature-pair" style={{ display: "block", minWidth: 0, width: "100%" }}>
-            <img src="/estamify-premium/estamify.png" alt="Camiseta Estamify estampada, frente e costas" loading="lazy" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "auto", objectFit: "contain", borderRadius: "18px" }} />
-            <small style={{ display: "block", marginTop: "10px" }}>Imagem ilustrativa de personalização.</small>
+        <div className="authority-strip">
+          <div className="authority-inner">
+            <span className="authority-item"><span className="authority-dot" />Pedido mínimo de 20 peças</span>
+            <span className="authority-item"><span className="authority-dot" />Silk Screen &amp; DTF profissional</span>
+            <span className="authority-item"><span className="authority-dot" />Aprovação da arte antes de produzir</span>
+            <span className="authority-item"><span className="authority-dot" />Mogi das Cruzes, Alto Tietê e todo Brasil</span>
           </div>
- </section>
-        <section className="conversion-panel">
-        <div className="quick-quote" id="orcamento">
-          <div><span className="eyebrow">ATENDIMENTO DIRETO</span><h2>Orçamento rápido</h2><p>Escolha a peça e a quantidade. Envie sua ideia pelo WhatsApp.</p></div>
-          <form onSubmit={(e) => e.preventDefault()}>
-            <label>Produto<select value={produtoOrcamento} onChange={(e) => setProdutoOrcamento(e.target.value)}>{PRODUTOS.map((p) => <option key={p.id}>{p.nome}</option>)}</select></label>
-            <label>Quantidade<input type="number" min="10" step="1" required value={quantidadeOrcamento} onChange={(e) => setQuantidadeOrcamento(e.target.value)} /></label>
-            <label>Técnica de estampa<select value={tecnicaOrcamento} onChange={(e) => setTecnicaOrcamento(e.target.value)}>{["Preciso de orientação", "Silk Screen", "DTF"].map(t => <option key={t}>{t}</option>)}</select></label>
-            {Number.isInteger(Number(quantidadeOrcamento)) && Number(quantidadeOrcamento) >= 10 ? <a className="button button-gold" href={linkWhatsApp(`Olá! Gostaria de um orçamento para ${quantidadeOrcamento} peças de ${produtoOrcamento}. Técnica: ${tecnicaOrcamento}.`)} target="_blank" rel="noreferrer">Pedir orçamento no WhatsApp ↗</a> : <span role="status">Informe pelo menos 10 peças.</span>}
-          </form>
-          <small>Não tem a arte pronta? Converse com nossa equipe sobre as opções.</small>
         </div>
 
-<div className="segments" id="segmentos"><h2>Atendemos diversos segmentos</h2><p>Encontre a solução para sua equipe.</p><div className="segment-grid">{[["Empresas", "Uniformes", "M3 21V5h12v16M15 11h6v10M7 9h4M7 13h4M7 17h4"],["Igrejas", "Ministérios", "M3 21h18V11l-9-6-9 6zM12 1v6M9 3h6M10 21v-6h4v6"],["Restaurantes", "Bares", "M5 3v7q0 3 3 3t3-3V3M8 3v18M19 3q-5 4-5 10h5v8z"],["Academias", "Esportes", "M3 8v8M7 5v14M17 5v14M21 8v8M7 12h10"],["Eventos", "Equipes", "M3 5h18v16H3zM7 2v6M17 2v6M3 10h18M8 15h8"],["Escolas", "Formaturas", "M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"]].map(([nome, detalhe, path]) => <a key={nome} href={linkWhatsApp(`Olá! Gostaria de um orçamento de peças personalizadas para ${nome.toLowerCase()}.`)} target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path}/></svg><strong>{nome}</strong><small>{detalhe}</small></a>)}</div></div>
-</section>
-<section className="catalog-preview" aria-label="Atalhos do catálogo"><div className="preview-heading"><div><h2>Nosso catálogo</h2><p>Escolha o modelo ideal para seu projeto.</p></div><a href="#produtos" onClick={() => {setCategoriaAtiva("Todos");setBusca("");}}>Ver catálogo completo →</a></div><div className="preview-grid">{[...PRODUTOS].sort((a,b) => ["camisetas","polo","dry-fit","moletom-gorro","moletom-sem-gorro","manga-longa","baby-look","camisetas-infantis"].indexOf(a.id)-["camisetas","polo","dry-fit","moletom-gorro","moletom-sem-gorro","manga-longa","baby-look","camisetas-infantis"].indexOf(b.id)).map(p => <a key={p.id} href="#produtos" onClick={() => {setCategoriaAtiva("Todos");setBusca(p.nome);}}><div className="preview-image"><ImagemProduto basePath={p.vistas[0].src} alt={p.nome} loading="lazy" /></div><strong>{p.nome}</strong></a>)}</div></section>
-        <section
-          className="products-section reveal is-visible"
-          id="produtos"
-        >
-          <div className="section-heading">
+        <section className="section-wrap" id="produtos">
+          <div className="section-header-split">
             <div>
-              <span className="eyebrow">NOSSO CATÁLOGO</span>
-              <h2>Escolha sua peça. A estampa é com você.</h2>
+              <span className="eyebrow">CATÁLOGO ESTAMIFY</span>
+              <h2>Escolha a modelagem ideal para o seu projeto.</h2>
             </div>
-
             <p>
-              Explore os modelos, confira as cores e veja os detalhes.
-              Para personalizar e consultar valores, fale diretamente
-              com a nossa equipe pelo WhatsApp.
+              Visualize frente, costas e mangas, simule a cor base da peça e consulte
+              a tabela de medidas antes de pedir seu orçamento.
             </p>
-          </div>
-
-          <div className="price-notice">
-            <span className="eyebrow">ORÇAMENTO PELO WHATSAPP</span>
-            <h3>Preços sob consulta</h3>
-
-            <p>
-              Os valores dependem do modelo, quantidade, tamanhos e tipo
-              de personalização. Entre em contato para receber seu orçamento.
-            </p>
-
-            <a
-              className="button button-gold"
-              href={linkWhatsApp(
-                "Olá! Gostaria de consultar os preços dos produtos e opções de personalização da ESTAMIFY."
-              )}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Consultar preços <span aria-hidden="true">↗</span>
-            </a>
           </div>
 
           <div className="catalog-toolbar">
-            <div
-              className="filter-tabs"
-              role="tablist"
-              aria-label="Filtrar produtos por categoria"
-            >
+            <div className="filter-pills" role="tablist" aria-label="Filtrar produtos por categoria">
               {CATEGORIAS.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   role="tab"
                   aria-selected={categoriaAtiva === cat}
-                  className={
-                    categoriaAtiva === cat
-                      ? "filter-tab active"
-                      : "filter-tab"
-                  }
+                  className={categoriaAtiva === cat ? "filter-pill active" : "filter-pill"}
                   onClick={() => setCategoriaAtiva(cat)}
                 >
                   {cat}
@@ -774,36 +744,19 @@ function App() {
               ))}
             </div>
 
-            <div className="search-box">
-              <input
-                type="search"
-                className="search-input"
-                placeholder="Buscar peça (ex: camiseta, polo, dry fit)..."
-                value={busca}
-                onChange={(e) => setBusca(e.target.value)}
-                aria-label="Buscar produto no catálogo"
-              />
-
-              {busca && (
-                <button
-                  type="button"
-                  className="search-clear"
-                  onClick={() => setBusca("")}
-                  aria-label="Limpar busca"
-                >
-                  ×
-                </button>
-              )}
-            </div>
+            <input
+              type="search"
+              className="search-box"
+              placeholder="Buscar modelo (polo, dry fit, moletom)..."
+              value={busca}
+              onChange={(e) => setBusca(e.target.value)}
+              aria-label="Buscar produto no catálogo"
+            />
           </div>
 
           {produtosFiltrados.length === 0 ? (
-            <div className="empty-catalog">
-              <p>
-                Nenhuma peça encontrada para &ldquo;{busca}&rdquo; na
-                categoria <strong>{categoriaAtiva}</strong>.
-              </p>
-
+            <div style={{ textAlign: "center", padding: "40px 20px", background: "#181818", borderRadius: 18 }}>
+              <p>Nenhuma peça encontrada para &ldquo;{busca}&rdquo;.</p>
               <button
                 type="button"
                 className="button button-outline"
@@ -812,7 +765,7 @@ function App() {
                   setBusca("");
                 }}
               >
-                Limpar filtros
+                Mostrar todos os modelos
               </button>
             </div>
           ) : (
@@ -821,179 +774,79 @@ function App() {
                 const indiceVista = vistasAtivas[produto.id] ?? 0;
                 const vistaAtual = produto.vistas[indiceVista];
                 const corAtual = coresAtivas[produto.id] ?? "#ffffff";
-
-                const temMedidas = Boolean(
-                  MEDIDAS_POR_PRODUTO[produto.id]?.length
-                );
+                const nomeCor = CORES.find((item) => item.valor === corAtual)?.nome || "Branco";
+                const temMedidas = Boolean(MEDIDAS_POR_PRODUTO[produto.id]?.length);
 
                 return (
-                  <article className="product-card" key={produto.id}>
-                    <div
-                      className="product-gallery-main"
-                      style={{
-                        position: "relative",
-                        height: "300px",
-                        backgroundColor: "#f5f3ef",
-                        padding: "20px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        overflow: "hidden",
-                      }}
-                    >
+                  <article className="product-card-pro" key={produto.id}>
+                    <div className="product-stage">
+                      <span className="product-badge-cat">{produto.categoria}</span>
+                      <span className="product-badge-num">{produto.numero}</span>
                       <ImagemProduto
                         basePath={vistaAtual.src}
                         alt={`${produto.nome} - ${vistaAtual.rotulo}`}
-                        loading={idx < 2 ? "eager" : "lazy"}
+                        loading={idx < 3 ? "eager" : "lazy"}
                         cor={corAtual}
                       />
-
-                      <span className="product-number">
-                        {produto.numero}
-                      </span>
-
-                      <span className="gallery-label">
-                        {vistaAtual.rotulo.toUpperCase()}
-                      </span>
                     </div>
 
-                    <div
-                      className="product-thumbs"
-                      role="group"
-                      aria-label={`Vistas de ${produto.nome}`}
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-                        gap: "8px",
-                        padding: "14px 18px 6px",
-                        margin: 0,
-                        backgroundColor: "#f8f2e9",
-                      }}
-                    >
-                      {produto.vistas.map((vista, indice) => {
-                        const ativa = indiceVista === indice;
-
-                        return (
+                    <div className="product-body">
+                      <div className="view-tabs" role="group" aria-label={`Vistas de ${produto.nome}`}>
+                        {produto.vistas.map((vista, indice) => (
                           <button
                             key={vista.rotulo}
                             type="button"
-                            aria-pressed={ativa}
-                            className={
-                              ativa ? "thumb-btn active" : "thumb-btn"
-                            }
-                            onClick={() =>
-                              selecionarVista(produto.id, indice)
-                            }
+                            className={indiceVista === indice ? "view-tab active" : "view-tab"}
+                            onClick={() => selecionarVista(produto.id, indice)}
                           >
                             {vista.rotulo}
                           </button>
-                        );
-                      })}
-                    </div>
+                        ))}
+                      </div>
 
-                    <div
-                      className="product-colors"
-                      style={{
-                        backgroundColor: "#f8f2e9",
-                        padding: "14px 18px",
-                        display: "flex",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                        gap: "10px",
-                      }}
-                    >
-                      <span
-                        style={{
-                          color: "#625347",
-                          fontSize: "0.75rem",
-                          width: "100%",
-                          marginBottom: "2px",
-                        }}
-                      >
-                        CORES DISPONÍVEIS
-                      </span>
+                      <div>
+                        <h3>{produto.nome}</h3>
+                        <p>{produto.descricao}</p>
+                      </div>
 
-                      {CORES.map((item) => {
-                        const selecionada = corAtual === item.valor;
-
-                        return (
+                      <div className="color-swatches">
+                        {CORES.map((item) => (
                           <button
                             key={item.nome}
                             type="button"
                             title={item.nome}
-                            aria-label={`Selecionar cor ${item.nome}`}
-                            aria-pressed={selecionada}
+                            aria-label={`Cor ${item.nome}`}
+                            className={corAtual === item.valor ? "swatch-dot active" : "swatch-dot"}
+                            style={{ backgroundColor: item.valor }}
                             onClick={() =>
                               setCoresAtivas((anterior) => ({
                                 ...anterior,
                                 [produto.id]: item.valor,
                               }))
                             }
-                            style={{
-                              width: "36px",
-                              height: "36px",
-                              borderRadius: "50%",
-                              backgroundColor: item.valor,
-                              border: selecionada
-                                ? "3px solid #c9a66b"
-                                : "2px solid #777",
-                              outline: selecionada
-                                ? "2px solid #c9a66b"
-                                : "none",
-                              outlineOffset: "2px",
-                              cursor: "pointer",
-                              padding: 0,
-                              flexShrink: 0,
-                            }}
                           />
-                        );
-                      })}
-
-                      <span
-                        style={{
-                          color: "#625347",
-                          fontSize: "0.75rem",
-                          marginLeft: "4px",
-                        }}
-                      >
-                        {CORES.find((item) => item.valor === corAtual)?.nome}
-                      </span>
-                    </div>
-
-                    <div className="product-content">
-                      <span className="product-category">
-                        {produto.categoria} • {produto.numero}
-                      </span>
-
-                      <h3>{produto.nome}</h3>
-
-                      <p>{produto.descricao}</p>
-
-                      <p className="product-price-note">
-                        Preço e personalização sob consulta.
-                      </p>
+                        ))}
+                        <span style={{ fontSize: "0.75rem", color: "#9b9488", marginLeft: 4 }}>
+                          {nomeCor}
+                        </span>
+                      </div>
 
                       <div className="product-actions">
                         {temMedidas && (
                           <button
                             type="button"
-                            className="text-button"
+                            className="button button-outline"
                             onClick={() => abrirModalMedidas(produto)}
                           >
-                            Ver medidas <span aria-hidden="true">↗</span>
+                            Medidas
                           </button>
                         )}
-
                         <a
-                          className="product-whatsapp"
-                          href={linkWhatsApp(
-                            mensagemProduto(produto.nome)
-                          )}
-                          target="_blank"
-                          rel="noreferrer"
+                          href="#orcamento-rapido"
+                          className="button button-gold"
+                          onClick={() => setProdutoOrcamento(produto.nome)}
                         >
-                          Personalizar e consultar{" "}
-                          <span aria-hidden="true">↗</span>
+                          Orçar modelo ↗
                         </a>
                       </div>
                     </div>
@@ -1002,156 +855,135 @@ function App() {
               })}
             </div>
           )}
-
-          <p className="catalog-note">
-            Este site é uma apresentação dos produtos ESTAMIFY. As imagens
-            são ilustrativas. Modelos, cores, disponibilidade e valores
-            devem ser confirmados pelo WhatsApp.
-          </p>
         </section>
 
-        <section className="intro-section reveal" id="sobre">
-          <span className="eyebrow">QUEM SOMOS</span>
-
-          <h2>Sua ideia merece uma identidade própria.</h2>
-
-          <p>
-            A ESTAMIFY transforma ideias em peças personalizadas.
-            Trabalhamos com camisetas, baby looks, polos, moletons,
-            dry fit e uniformes, oferecendo opções para empresas,
-            equipes, eventos e marcas.
-
-            Aqui você conhece nossos modelos e encontra a peça ideal
-            para representar sua identidade. Você escolhe, personaliza
-            e nós cuidamos da produção.
-          </p>
-        </section>
-
-        <section className="video-section reveal" id="video">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">ESTAMIFY NA PRÁTICA</span>
-              <h2>Por trás de cada estampa.</h2>
+        <section className="surface-band" id="tecnicas">
+          <div className="section-wrap">
+            <div className="section-header-split">
+              <div>
+                <span className="eyebrow">TECNOLOGIA DE ESTAMPARIA</span>
+                <h2>Silk Screen ou DTF: orientamos a melhor escolha.</h2>
+              </div>
+              <p>
+                Cada técnica entrega um resultado específico para sua tiragem, tecido e nível
+                de detalhes da arte.
+              </p>
             </div>
 
+            <div className="tech-grid-pro">
+              {TECNICAS.map((tecnica) => (
+                <article className="tech-card-pro" key={tecnica.nome}>
+                  <img
+                    src={`/estamify-premium/${tecnica.numero === "01" ? "silk" : "dtf"}.webp`}
+                    alt={`Aplicação de ${tecnica.titulo}`}
+                    loading="lazy"
+                  />
+                  <div className="tech-card-content">
+                    <span className="eyebrow">{tecnica.numero} • {tecnica.nome}</span>
+                    <h3>{tecnica.titulo}</h3>
+                    <p style={{ color: "#d5cfc5", marginTop: 8 }}>{tecnica.descricao}</p>
+                    <ul>
+                      {tecnica.pontos.map((ponto) => (
+                        <li key={ponto}>{ponto}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="video-frame-pro" id="video">
+              <video src="/video.mp4" controls playsInline preload="none">
+                Seu navegador não conseguiu reproduzir este vídeo.
+              </video>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-wrap" id="segmentos">
+          <div className="section-header-split">
+            <div>
+              <span className="eyebrow">SOLUÇÕES B2B &amp; GRUPOS</span>
+              <h2>Atendimento dedicado para cada tipo de projeto.</h2>
+            </div>
             <p>
-              Conheça um pouco do nosso trabalho e veja como
-              transformamos ideias em produtos personalizados.
+              Clique no seu segmento para ver recomendações de peças e solicitar um orçamento direcionado.
             </p>
           </div>
 
-          <div className="video-container">
-            <video
-              src="/video.mp4"
-              controls
-              playsInline
-              preload="none"
-            >
-              Seu navegador não conseguiu reproduzir este vídeo.
-            </video>
-          </div>
-        </section>
-
-        <section className="techniques-section reveal" id="tecnicas">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">NOSSA ESTAMPARIA</span>
-              <h2>Sua ideia ganha vida na estampa.</h2>
-            </div>
-
-            <p>
-              Conheça algumas das técnicas que utilizamos para transformar
-              suas artes em peças personalizadas.
-            </p>
-          </div>
-
-          <div className="technique-grid">
-            {TECNICAS.map((tecnica) => (
-              <article className="technique-card" key={tecnica.nome}>
-                <img className="tech-photo" src={`/estamify-premium/${tecnica.numero === "01" ? "silk" : "dtf"}.webp`} alt={`Ilustração da técnica ${tecnica.titulo}`} loading="lazy" />
-                <span className="tech-number">{tecnica.numero}</span>
-                <span className="tech-label">{tecnica.nome}</span>
-                <h3>{tecnica.titulo}</h3>
-                <p>{tecnica.descricao}</p>
-
-                <ul>
-                  {tecnica.pontos.map((ponto) => (
-                    <li key={ponto}>{ponto}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="benefits-section reveal">
-          <span className="eyebrow">POR QUE ESTAMIFY?</span>
-          <h2>Seu projeto merece atenção em cada detalhe.</h2>
-
-          <div className="benefits-grid">
-            {BENEFICIOS.map((item) => (
-              <div className="benefit" key={item.num}>
-                <span>{item.num}</span>
-                <h3>{item.titulo}</h3>
-                <p>{item.texto}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="process-section reveal">
-          <span className="eyebrow">COMO FUNCIONA</span>
-          <h2>Conheça. Escolha. Personalize.</h2>
-
-          <div className="process-grid">
-            {ETAPAS.map((etapa) => (
-              <div key={etapa.num}>
-                <span>{etapa.num}</span>
-                <h3>{etapa.titulo}</h3>
-                <p>{etapa.texto}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="benefits-section reveal" id="segmentos">
-          <span className="eyebrow">ATENDIMENTO ESPECIALIZADO</span>
-          <h2>Soluções sob medida para o seu segmento</h2>
-
-          <div className="benefits-grid">
+          <div className="segments-grid-pro">
             {[
-              { path: "/empresas", titulo: "Empresas & Uniformes", texto: "Camisetas, Polos e Manga Longa para equipes e atendimento." },
-              { path: "/escolas", titulo: "Escolas & Formaturas", texto: "Grade infantil e adulto, terceirão, eventos e moletons." },
-              { path: "/eventos", titulo: "Eventos & Feiras", texto: "Produção ágil para staffs, ações promocionais e brindes." },
-              { path: "/igrejas", titulo: "Igrejas & Ministérios", texto: "Camisetas confortáveis para congressos, retiros e grupos." },
-              { path: "/equipes-esportivas", titulo: "Equipes Esportivas", texto: "Dry Fit leve e resistente para times e academias." },
+              { path: "/empresas", tag: "B2B", titulo: "Empresas & Uniformes", texto: "Camisetas, Polos e Manga Longa para equipes e atendimento." },
+              { path: "/escolas", tag: "EDU", titulo: "Escolas & Formaturas", texto: "Grade infantil e adulto, terceirão, eventos e moletons." },
+              { path: "/eventos", tag: "LIVE", titulo: "Eventos & Feiras", texto: "Produção ágil para staffs, ativações e ações promocionais." },
+              { path: "/igrejas", tag: "COM", titulo: "Igrejas & Ministérios", texto: "Conforto e unidade visual para congressos e retiros." },
+              { path: "/equipes-esportivas", tag: "SPORT", titulo: "Equipes Esportivas", texto: "Dry Fit leve e resistente para times e academias." },
             ].map((seg) => (
               <a
                 key={seg.path}
                 href={seg.path}
-                className="benefit"
-                style={{ textDecoration: "none", display: "block" }}
+                className="segment-card-pro"
                 onClick={(e) => {
                   e.preventDefault();
                   navigateTo(seg.path);
                 }}
               >
-                <span style={{ color: "#d2b18d" }}>VER SOLUÇÃO ↗</span>
+                <span className="segment-icon-box" style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", fontWeight: 700 }}>
+                  {seg.tag}
+                </span>
                 <h3>{seg.titulo}</h3>
-                <p>{seg.texto}</p>
+                <p style={{ margin: 0, color: "#9b9488", fontSize: "0.88rem" }}>{seg.texto}</p>
+                <span style={{ color: "#d2b18d", fontSize: "0.82rem", fontWeight: 600, marginTop: "auto" }}>
+                  Explorar solução ↗
+                </span>
               </a>
             ))}
           </div>
         </section>
 
-        <section className="order-section reveal" id="orcamento-rapido">
-          <div style={{ width: "100%", maxWidth: 820, margin: "0 auto" }}>
-            <span className="eyebrow">ORÇAMENTO RÁPIDO</span>
-            <h2>Receba sua proposta comercial personalizada</h2>
-            <p style={{ color: "#d8d2c9", marginBottom: 18 }}>
-              Preencha os dados abaixo para registrar seu atendimento com nossa equipe e abrir o WhatsApp já com seu pedido estruturado (pedido mínimo comercial: 20 peças).
-            </p>
+        <section className="surface-band" id="como-funciona">
+          <div className="section-wrap">
+            <div className="section-header-split">
+              <div>
+                <span className="eyebrow">PROCESSO TRANSPARENTE</span>
+                <h2>Da ideia à entrega em 4 etapas claras.</h2>
+              </div>
+              <p>Sem burocracia: alinhamento rápido da arte, grade de tamanhos e prazo combinado.</p>
+            </div>
+
+            <div className="process-grid-pro">
+              {ETAPAS.map((etapa) => (
+                <div className="process-step-pro" key={etapa.num}>
+                  <span className="process-step-num">ETAPA {etapa.num}</span>
+                  <h3>{etapa.titulo}</h3>
+                  <p style={{ color: "#9b9488", fontSize: "0.9rem", marginTop: 8 }}>{etapa.texto}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-wrap" id="orcamento-rapido">
+          <div className="quote-split">
+            <div>
+              <span className="eyebrow">ORÇAMENTO INTELIGENTE</span>
+              <h2 style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)", lineHeight: 1.14, marginBottom: 14 }}>
+                Receba sua proposta comercial personalizada.
+              </h2>
+              <p style={{ color: "#d5cfc5", marginBottom: 20 }}>
+                Preencha os dados do seu lote ao lado. Registramos seu atendimento na hora
+                e abrimos o WhatsApp com todas as informações organizadas para agilizar seu orçamento.
+              </p>
+              <div style={{ display: "grid", gap: 10, fontSize: "0.9rem", color: "#d5cfc5" }}>
+                <div>✓ <strong>Pedido mínimo:</strong> 20 peças (pode mesclar tamanhos)</div>
+                <div>✓ <strong>Técnicas:</strong> Silk Screen e DTF de alta definição</div>
+                <div>✓ <strong>Segurança:</strong> Aprovação da arte antes da produção</div>
+                <div>✓ <strong>Região:</strong> Mogi das Cruzes, Alto Tietê e todo Brasil</div>
+              </div>
+            </div>
+
             <form
+              className="quote-form-pro"
               onSubmit={async (e) => {
                 e.preventDefault();
                 setLeadStatus("Registrando atendimento...");
@@ -1190,81 +1022,68 @@ function App() {
                 setLeadStatus("Solicitação registrada! Abrindo WhatsApp...");
                 window.open(linkWhatsApp(msg), "_blank", "noreferrer");
               }}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-                gap: 12,
-                textAlign: "left",
-                background: "#1e1e1e",
-                padding: 20,
-                borderRadius: 14,
-                border: "1px solid rgba(210,177,141,0.22)",
-              }}
             >
-              <div>
-                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Seu nome *</label>
+              <div className="quote-field">
+                <label>Seu nome *</label>
                 <input
                   required
                   value={leadForm.name}
                   onChange={(e) => setLeadForm({ ...leadForm, name: e.target.value })}
                   placeholder="Ex: Maria Souza"
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
                 />
               </div>
-              <div>
-                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>WhatsApp *</label>
+              <div className="quote-field">
+                <label>WhatsApp *</label>
                 <input
                   required
                   value={leadForm.phone}
                   onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
                   placeholder="(11) 99999-9999"
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
                 />
               </div>
-              <div>
-                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Empresa / Evento</label>
+              <div className="quote-field">
+                <label>Empresa / Evento</label>
                 <input
                   value={leadForm.company}
                   onChange={(e) => setLeadForm({ ...leadForm, company: e.target.value })}
                   placeholder="Opcional"
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
                 />
               </div>
-              <div>
-                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Produto</label>
-                <select
-                  value={produtoOrcamento}
-                  onChange={(e) => setProdutoOrcamento(e.target.value)}
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
-                >
+              <div className="quote-field">
+                <label>Produto</label>
+                <select value={produtoOrcamento} onChange={(e) => setProdutoOrcamento(e.target.value)}>
                   {PRODUTOS.map((p) => (
                     <option key={p.id} value={p.nome}>{p.nome}</option>
                   ))}
                 </select>
               </div>
-              <div>
-                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Quantidade (mín. 20)</label>
+              <div className="quote-field">
+                <label>Quantidade (mín. 20 peças)</label>
                 <input
                   type="number"
                   min="20"
+                  required
                   value={quantidadeOrcamento}
                   onChange={(e) => setQuantidadeOrcamento(e.target.value)}
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
                 />
               </div>
-              <div>
-                <label style={{ display: "block", fontSize: "0.8rem", color: "#a6a097", marginBottom: 4 }}>Técnica</label>
-                <select
-                  value={tecnicaOrcamento}
-                  onChange={(e) => setTecnicaOrcamento(e.target.value)}
-                  style={{ width: "100%", padding: "10px 12px", borderRadius: 8, border: "1px solid rgba(210,177,141,0.25)", background: "#141414", color: "#f5f3ef" }}
-                >
+              <div className="quote-field">
+                <label>Técnica de Estampa</label>
+                <select value={tecnicaOrcamento} onChange={(e) => setTecnicaOrcamento(e.target.value)}>
                   <option value="Preciso de orientação">Preciso de orientação</option>
                   <option value="Silk Screen">Silk Screen</option>
                   <option value="DTF">DTF</option>
                 </select>
               </div>
-              <div style={{ gridColumn: "1 / -1", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 6 }}>
+              <div className="quote-field full">
+                <label>Observações (opcional)</label>
+                <input
+                  value={leadForm.notes}
+                  onChange={(e) => setLeadForm({ ...leadForm, notes: e.target.value })}
+                  placeholder="Ex: estampa frente e costas, prazo desejado..."
+                />
+              </div>
+              <div className="full" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                 <span style={{ fontSize: "0.84rem", color: "#d2b18d" }}>{leadStatus}</span>
                 <button type="submit" className="button button-gold">
                   Solicitar Orçamento no WhatsApp ↗
@@ -1274,79 +1093,90 @@ function App() {
           </div>
         </section>
 
-        <section className="order-section reveal">
-          <div>
-            <span className="eyebrow">INFORMAÇÕES IMPORTANTES</span>
-            <h2>Vamos tirar sua ideia do papel?</h2>
+        {realReviews.length > 0 && (
+          <section className="section-wrap" style={{ paddingTop: 0 }}>
+            <span className="eyebrow">AVALIAÇÕES VERIFICADAS</span>
+            <h2 style={{ marginBottom: 20 }}>O que nossos clientes dizem</h2>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: 16 }}>
+              {realReviews.slice(0, 4).map((rev) => (
+                <div key={rev.id} style={{ background: "#181818", border: "1px solid rgba(210,177,141,0.18)", borderRadius: 16, padding: 20 }}>
+                  <div style={{ color: "#d2b18d", marginBottom: 8 }}>{"★".repeat(Math.max(1, Math.min(5, rev.rating || 5)))}</div>
+                  <p style={{ fontSize: "0.92rem", margin: "0 0 10px" }}>&ldquo;{rev.text}&rdquo;</p>
+                  <small style={{ color: "#9b9488" }}>{rev.author}{rev.company ? ` • ${rev.company}` : ""}</small>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
-            <p>
-              Trabalhamos com <strong>pedido mínimo de 10 peças</strong>.
-              Os preços são informados pelo WhatsApp e variam conforme
-              o produto, a quantidade, os tamanhos e a personalização.
-              Consulte nossa equipe para receber seu orçamento.
-            </p>
+        <section className="section-wrap" id="faq" style={{ paddingTop: 20 }}>
+          <div className="section-header-split">
+            <div>
+              <span className="eyebrow">TIRE SUAS DÚVIDAS</span>
+              <h2>Perguntas frequentes</h2>
+            </div>
           </div>
 
-          <a
-            className="button button-gold"
-            href={linkWhatsApp(
-              "Olá! Quero conhecer as opções de produtos personalizados da ESTAMIFY e consultar os preços. Sei que o pedido mínimo é de 10 peças."
-            )}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Solicitar orçamento pelo WhatsApp <span aria-hidden="true">↗</span>
-          </a>
-        </section>
-
-        <section className="faq-section" id="faq"><span className="eyebrow">TIRE SUAS DÚVIDAS</span><h2>Perguntas frequentes</h2>{[["Qual é o pedido mínimo?", "Trabalhamos com pedidos a partir de 10 peças."],["Como envio minha arte?", "Envie sua ideia ou arquivo pelo WhatsApp. Alinhamos a arte antes da produção."],["Quais técnicas estão disponíveis?", "Silk Screen e DTF. Orientamos a escolha conforme sua arte e quantidade."],["Qual é o preço e o prazo?", "Informamos valores e prazo de produção no orçamento, conforme o projeto."],["Posso escolher cores e tamanhos?", "Sim. Consulte as opções do catálogo e confirme a disponibilidade pelo WhatsApp."]].map(([q,a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
-        <section className="contact-section reveal" id="contato">
-          <span className="eyebrow">FALE COM A ESTAMIFY</span>
-          <h2>Tem uma ideia? Vamos personalizar!</h2>
-
-          <p>
-            Escolha seu produto, conte o que você precisa e envie sua arte
-            pelo WhatsApp. Nossa equipe conversa com você e prepara seu
-            orçamento.
-          </p>
-
-          <a
-            className="button button-gold"
-            href={linkWhatsApp(
-              "Olá! Vim pelo site da ESTAMIFY. Quero personalizar minhas peças e consultar os preços."
-            )}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span>Falar com a equipe</span>{" "}
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div className="faq-list-pro">
+            {[
+              ["Qual é o pedido mínimo?", "Trabalhamos com pedidos comerciais a partir de 20 peças, podendo mesclar tamanhos dentro do mesmo lote."],
+              ["Como envio minha arte?", "Envie sua ideia ou arquivo pelo WhatsApp. Alinhamos e aprovamos a arte digital antes de iniciar a produção."],
+              ["Quais técnicas estão disponíveis?", "Silk Screen e DTF. Orientamos a melhor escolha conforme sua arte, quantidade e tipo de tecido."],
+              ["Qual é o preço e o prazo?", "Informamos valores e prazo de produção transparentes no orçamento, conforme o modelo e a tiragem."],
+              ["Posso escolher cores e tamanhos?", "Sim. Consulte as opções do catálogo, confira as tabelas de medidas e confirme a disponibilidade pelo WhatsApp."],
+            ].map(([q, a]) => (
+              <details key={q}>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))}
+          </div>
         </section>
       </main>
 
-      <footer className="footer">
-        <a href="#inicio" className="logo">
-          <span className="logo-name">
-            Estamify<span>.</span>
-          </span>
-        </a>
+      <footer className="footer-pro">
+        <div className="footer-grid">
+          <div className="footer-col">
+            <a href="#inicio" className="logo" style={{ marginBottom: 12 }}>
+              <span className="logo-mark" aria-hidden="true">E</span>
+              <span>
+                Estamify<span>.</span>
+              </span>
+            </a>
+            <p style={{ color: "#9b9488", fontSize: "0.88rem", maxWidth: 320 }}>
+              SUA ARTE. SEU ESTILO. Personalização têxtil profissional em Silk Screen e DTF em Mogi das Cruzes e para todo o Brasil.
+            </p>
+          </div>
 
-        <p>
-          SUA ARTE. SEU ESTILO. • Personalização que representa sua marca.
-        </p>
+          <div className="footer-col">
+            <h4>Navegação</h4>
+            <a href="#produtos">Catálogo de Peças</a>
+            <a href="#tecnicas">Silk Screen &amp; DTF</a>
+            <a href="#como-funciona">Como Funciona</a>
+            <a href="#orcamento-rapido">Orçamento Rápido</a>
+          </div>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", fontSize: "0.82rem", color: "#a6a097", margin: "8px 0" }}>
-          <a href="/empresas" onClick={(e) => { e.preventDefault(); navigateTo("/empresas"); }}>Empresas</a>
-          <a href="/escolas" onClick={(e) => { e.preventDefault(); navigateTo("/escolas"); }}>Escolas</a>
-          <a href="/eventos" onClick={(e) => { e.preventDefault(); navigateTo("/eventos"); }}>Eventos</a>
-          <a href="/igrejas" onClick={(e) => { e.preventDefault(); navigateTo("/igrejas"); }}>Igrejas</a>
-          <a href="/equipes-esportivas" onClick={(e) => { e.preventDefault(); navigateTo("/equipes-esportivas"); }}>Equipes Esportivas</a>
-          <a href="/admin" onClick={(e) => { e.preventDefault(); navigateTo("/admin"); }}>Painel Admin</a>
+          <div className="footer-col">
+            <h4>Segmentos</h4>
+            <a href="/empresas" onClick={(e) => { e.preventDefault(); navigateTo("/empresas"); }}>Empresas &amp; Uniformes</a>
+            <a href="/escolas" onClick={(e) => { e.preventDefault(); navigateTo("/escolas"); }}>Escolas &amp; Formaturas</a>
+            <a href="/eventos" onClick={(e) => { e.preventDefault(); navigateTo("/eventos"); }}>Eventos &amp; Feiras</a>
+            <a href="/igrejas" onClick={(e) => { e.preventDefault(); navigateTo("/igrejas"); }}>Igrejas &amp; Ministérios</a>
+            <a href="/equipes-esportivas" onClick={(e) => { e.preventDefault(); navigateTo("/equipes-esportivas"); }}>Equipes Esportivas</a>
+          </div>
+
+          <div className="footer-col">
+            <h4>Atendimento</h4>
+            <a href={linkWhatsApp("Olá! Quero falar com a equipe Estamify.")} target="_blank" rel="noreferrer">WhatsApp: (11) 92735-1844</a>
+            <span style={{ display: "block", color: "#9b9488", fontSize: "0.86rem", marginBottom: 8 }}>Mogi das Cruzes • Alto Tietê / SP</span>
+            <a href="/admin" onClick={(e) => { e.preventDefault(); navigateTo("/admin"); }}>Acesso Administrativo</a>
+          </div>
         </div>
 
-        <span>
-          © {new Date().getFullYear()} ESTAMIFY. Todos os direitos reservados.
-        </span>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} ESTAMIFY. Todos os direitos reservados.</span>
+          <span>Pedido mínimo comercial: 20 peças • Silk Screen &amp; DTF</span>
+        </div>
       </footer>
 
       {realReviews.length > 0 && (
