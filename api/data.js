@@ -13,6 +13,8 @@ const ALLOWED_KEYS = new Set([
   "reviews",
   "audit_logs",
   "cost_catalog",
+  "assistant_kb",
+  "assistant_stats",
 ]);
 
 function checkAuth(req) {

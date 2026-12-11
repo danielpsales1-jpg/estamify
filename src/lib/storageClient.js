@@ -85,6 +85,8 @@ export const ALL_COLLECTION_KEYS = [
   "reviews",
   "audit_logs",
   "cost_catalog",
+  "assistant_kb",
+  "assistant_stats",
 ];
 
 export function exportFullLocalBackup() {

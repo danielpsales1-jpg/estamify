@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  MessageSquareText,
   Users,
   X,
 } from "lucide-react";
@@ -22,6 +23,7 @@ import FinanceModule from "./FinanceModule.jsx";
 import ProductionModule from "./ProductionModule.jsx";
 import AiMarketingModule from "./AiMarketingModule.jsx";
 import PartnersSecurityModule from "./PartnersSecurityModule.jsx";
+import AssistantAdminModule from "./AssistantAdminModule.jsx";
 import {
   appendAuditLog,
   fetchCollection,
@@ -37,6 +39,7 @@ const TABS = [
   { id: "finance", label: "Financeiro", icon: DollarSign },
   { id: "production", label: "Produção", icon: Factory },
   { id: "ai", label: "IA & Marketing", icon: Bot },
+  { id: "assistant", label: "Assistente 24h", icon: MessageSquareText },
   { id: "partners", label: "Parceiros & LGPD", icon: Handshake },
 ];
 
@@ -61,11 +64,13 @@ export default function AdminDashboard({ onNavigatePublic }) {
   });
   const [reviews, setReviews] = useState([]);
   const [auditLogs, setAuditLogs] = useState([]);
+  const [assistantKb, setAssistantKb] = useState([]);
+  const [assistantStats, setAssistantStats] = useState({ totalSessions: 0, totalMessages: 0, opportunitiesGenerated: 0 });
   const [trafficEvents, setTrafficEvents] = useState([]);
   const [prefillLead, setPrefillLead] = useState(null);
 
   const loadAll = useCallback(async () => {
-    const [l, q, o, f, a, p, pp, g, r, al] = await Promise.all([
+    const [l, q, o, f, a, p, pp, g, r, al, akb, ast] = await Promise.all([
       fetchCollection("crm_leads", []),
       fetchCollection("quotes", []),
       fetchCollection("orders", []),
@@ -76,6 +81,8 @@ export default function AdminDashboard({ onNavigatePublic }) {
       fetchCollection("goals", { monthlyRevenue: 15000, monthlyProfit: 6000, monthlyOrders: 20, maxCac: 80 }),
       fetchCollection("reviews", []),
       fetchCollection("audit_logs", []),
+      fetchCollection("assistant_kb", []),
+      fetchCollection("assistant_stats", { totalSessions: 0, totalMessages: 0, opportunitiesGenerated: 0 }),
     ]);
 
     setLeads(l.data);
@@ -88,6 +95,14 @@ export default function AdminDashboard({ onNavigatePublic }) {
     setGoals(g.data);
     setReviews(r.data);
     setAuditLogs(al.data);
+    if (Array.isArray(akb.data) && akb.data.length > 0) {
+      setAssistantKb(akb.data);
+    } else {
+      fetch("/api/assistant").then((res) => (res.ok ? res.json() : null)).then((d) => {
+        if (d?.knowledgeBase) setAssistantKb(d.knowledgeBase);
+      }).catch(() => {});
+    }
+    setAssistantStats(ast.data);
     setStorageMode(l.storageMode);
 
     // Trafego (combina servidor /api/track + espelho local)
@@ -351,6 +366,17 @@ export default function AdminDashboard({ onNavigatePublic }) {
                   quotes={quotes}
                   reviews={reviews}
                   onSaveReviews={(r) => updateAndLog("reviews", setReviews, "Avaliações", "Avaliação real publicada")(r)}
+                />
+              )}
+
+              {activeTab === "assistant" && (
+                <AssistantAdminModule
+                  knowledgeBase={assistantKb}
+                  stats={assistantStats}
+                  leads={leads}
+                  onSaveKnowledgeBase={(kb) =>
+                    updateAndLog("assistant_kb", setAssistantKb, "Assistente 24h", "Base de conhecimento atualizada")(kb)
+                  }
                 />
               )}
 

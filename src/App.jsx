@@ -16,6 +16,7 @@ import {
 import "./App.css";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
 import SegmentLandingPage, { SEGMENT_PAGES } from "./components/SegmentLandingPage.jsx";
+import VirtualAssistantWidget from "./components/VirtualAssistantWidget.jsx";
 import {
   captureAttribution,
   getAttribution,
@@ -1275,17 +1276,7 @@ function App() {
         </div>
       )}
 
-      <a
-        className="floating-whatsapp"
-        href={linkWhatsApp(
-          "Olá! Vim pelo site da ESTAMIFY e gostaria de consultar produtos, personalização e preços."
-        )}
-        target="_blank"
-        rel="noreferrer"
-        aria-label="Falar com a ESTAMIFY pelo WhatsApp"
-      >
-        Solicitar orçamento pelo WhatsApp <span aria-hidden="true">↗</span>
-      </a>
+      <VirtualAssistantWidget />
 
       {produtoMedidas && (
         <div
