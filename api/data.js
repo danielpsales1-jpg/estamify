@@ -16,11 +16,6 @@ const ALLOWED_KEYS = new Set([
 ]);
 
 function checkAuth(req) {
-  const hasEnvPassword = Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH);
-  if (!hasEnvPassword) {
-    // Em ambiente local/preview sem ADMIN_PASSWORD configurado na Vercel, exige header explícito do painel
-    return req.headers?.["x-estamify-local-admin"] === "1";
-  }
   return Boolean(getSessionFromRequest(req));
 }
 

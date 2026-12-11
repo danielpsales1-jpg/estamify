@@ -1,4 +1,4 @@
-// Camada de persistencia cliente com sincronizacao /api/data + fallback localStorage + Audit Log
+// Camada de persistencia cliente sincronizada com /api/data (Supabase / Vercel KV) + Audit Log
 
 const PREFIX = "estamify_pro_";
 
@@ -20,20 +20,24 @@ export function writeLocalCollection(key, value) {
 }
 
 export async function fetchCollection(key, defaultValue) {
-  const local = readLocalCollection(key, defaultValue);
   try {
     const res = await fetch(`/api/data?key=${encodeURIComponent(key)}`, {
-      headers: { "x-estamify-local-admin": "1" },
+      credentials: "include",
+      cache: "no-store",
     });
-    if (!res.ok) return { data: local, storageMode: "local-browser" };
+    if (!res.ok) {
+      return { data: defaultValue, storageMode: "unauthenticated", cloudConnected: false };
+    }
     const json = await res.json();
+    const mode = json.storageMode || "local-fallback";
+    const cloudConnected = mode === "supabase" || mode === "vercel-kv";
     if (json.value !== null && json.value !== undefined) {
       writeLocalCollection(key, json.value);
-      return { data: json.value, storageMode: json.storageMode || "local-fallback" };
+      return { data: json.value, storageMode: mode, cloudConnected };
     }
-    return { data: local, storageMode: json.storageMode || "local-fallback" };
+    return { data: defaultValue, storageMode: mode, cloudConnected };
   } catch {
-    return { data: local, storageMode: "local-browser" };
+    return { data: defaultValue, storageMode: "offline", cloudConnected: false };
   }
 }
 
@@ -42,16 +46,16 @@ export async function saveCollection(key, value) {
   try {
     const res = await fetch("/api/data", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-estamify-local-admin": "1",
-      },
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
       body: JSON.stringify({ key, value }),
     });
-    if (!res.ok) return { ok: true, storageMode: "local-browser" };
-    return await res.json();
+    if (!res.ok) return { ok: false, storageMode: "error", cloudConnected: false };
+    const json = await res.json();
+    const mode = json.storageMode || "local-fallback";
+    return { ...json, cloudConnected: mode === "supabase" || mode === "vercel-kv" };
   } catch {
-    return { ok: true, storageMode: "local-browser" };
+    return { ok: false, storageMode: "offline", cloudConnected: false };
   }
 }
 
@@ -108,16 +112,13 @@ export async function restoreFullBackup(bundle) {
   if (Array.isArray(data.traffic_events)) {
     localStorage.setItem("estamify_pro_traffic_events", JSON.stringify(data.traffic_events));
   }
-  try {
-    await fetch("/api/data", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-estamify-local-admin": "1",
-      },
-      body: JSON.stringify({ action: "restore_backup", data }),
-    });
-  } catch {
-    // ignore offline
+  const res = await fetch("/api/data", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({ action: "restore_backup", data }),
+  });
+  if (!res.ok) {
+    throw new Error("Falha ao restaurar backup no banco de dados da nuvem.");
   }
 }

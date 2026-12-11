@@ -74,7 +74,8 @@ export default function AiMarketingModule({
     try {
       const res = await fetch("/api/integrations", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-estamify-local-admin": "1" },
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify({ action: "ai_generate", prompt }),
       });
       if (res.ok) {

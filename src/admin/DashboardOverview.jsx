@@ -27,7 +27,10 @@ export default function DashboardOverview({
     const prevMonthDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
     const prevMonthKey = prevMonthDate.toISOString().slice(0, 7);
 
-    const validOrders = orders.filter((o) => o.status !== "Cancelado");
+    const validOrders = orders.filter((o) => o.status !== "Cancelado" && !o.isTestRecord);
+    const validQuotes = quotes.filter((q) => !q.isTestRecord);
+    const validFinance = financeEntries.filter((f) => !f.isTestRecord);
+    const validLeads = leads.filter((l) => !l.isTestRecord);
     const closedToday = validOrders.filter((o) => (o.createdAt || "").slice(0, 10) === todayKey);
     const closedYesterday = validOrders.filter((o) => (o.createdAt || "").slice(0, 10) === yesterdayKey);
     const closedMonth = validOrders.filter((o) => (o.createdAt || "").slice(0, 7) === monthKey);
@@ -53,7 +56,7 @@ export default function DashboardOverview({
       adCampaigns
         .filter((c) => !c.month || c.month === monthKey)
         .reduce((s, c) => s + Number(c.spend || 0), 0) +
-      financeEntries
+      validFinance
         .filter(
           (f) =>
             f.type === "despesa" &&
@@ -62,7 +65,7 @@ export default function DashboardOverview({
         )
         .reduce((s, f) => s + Number(f.amount || 0), 0);
 
-    const operationalExpensesMonth = financeEntries
+    const operationalExpensesMonth = validFinance
       .filter(
         (f) =>
           f.type === "despesa" &&
@@ -82,8 +85,8 @@ export default function DashboardOverview({
       realEventsMonth.map((ev) => ev.visitorId || ev.visitorHash || ev.id)
     ).size;
 
-    const newClientsMonth = leads.filter((l) => (l.createdAt || "").slice(0, 7) === monthKey).length;
-    const pendingQuotes = quotes.filter((q) => q.status === "Pendente" || q.status === "Enviado");
+    const newClientsMonth = validLeads.filter((l) => (l.createdAt || "").slice(0, 7) === monthKey).length;
+    const pendingQuotes = validQuotes.filter((q) => q.status === "Pendente" || q.status === "Enviado");
 
     const avgTicket = closedMonth.length > 0 ? monthlyRevenue / closedMonth.length : null;
     const cac = closedMonth.length > 0 && adSpendMonth > 0 ? adSpendMonth / closedMonth.length : null;
@@ -108,6 +111,8 @@ export default function DashboardOverview({
       yesterdayRevenue,
       monthlyRevenue,
       prevMonthRevenue,
+      directCostsMonth,
+      operationalExpensesMonth,
       grossProfitMonth,
       netProfitMonth,
       adSpendMonth,
@@ -196,6 +201,46 @@ export default function DashboardOverview({
           </span>
           <span className="kpi-sub">Receita / investimento</span>
         </div>
+      </div>
+
+      <div className="admin-card">
+        <h2>Raio-X Financeiro do Mês (Dados Reais)</h2>
+        {(() => {
+          const maxBar = Math.max(
+            1,
+            metrics.monthlyRevenue,
+            metrics.directCostsMonth + metrics.adSpendMonth + metrics.operationalExpensesMonth,
+            Math.abs(metrics.netProfitMonth)
+          );
+          const bars = [
+            { label: "Faturamento", value: metrics.monthlyRevenue, color: "#d2b18d" },
+            { label: "Custos Diretos", value: metrics.directCostsMonth, color: "#e87528" },
+            { label: "Anúncios", value: metrics.adSpendMonth, color: "#f2cc45" },
+            { label: "Despesas Op.", value: metrics.operationalExpensesMonth, color: "#ff8e8e" },
+            { label: "Lucro Líquido", value: Math.max(0, metrics.netProfitMonth), color: "#6ee787" },
+          ];
+          return (
+            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+              {bars.map((b) => (
+                <div key={b.label}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.84rem", marginBottom: 4 }}>
+                    <span>{b.label}</span>
+                    <strong>{brl(b.value)}</strong>
+                  </div>
+                  <div className="progress-bar">
+                    <div
+                      className="progress-fill"
+                      style={{
+                        width: `${Math.min(100, Math.round((b.value / maxBar) * 100))}%`,
+                        background: b.color,
+                      }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
       </div>
 
       <div className="admin-grid-2">

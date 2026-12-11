@@ -41,9 +41,11 @@ export default function QuotesModule({
     discount: 0,
     shipping: 0,
     productionDays: 12,
+    depositPercent: 50,
     paymentTerms: "50% sinal na aprovação + 50% na entrega",
     validDays: 7,
     notes: "",
+    isTestRecord: false,
   });
 
   const [error, setError] = useState("");
@@ -208,8 +210,15 @@ export default function QuotesModule({
             <div className="admin-field"><label>Desconto (R$)</label><input type="number" step="0.01" min="0" className="admin-input" value={form.discount} onChange={(e) => setForm({ ...form, discount: e.target.value })} /></div>
             <div className="admin-field"><label>Frete (R$)</label><input type="number" step="0.01" min="0" className="admin-input" value={form.shipping} onChange={(e) => setForm({ ...form, shipping: e.target.value })} /></div>
             <div className="admin-field"><label>Prazo Produção (dias úteis)</label><input type="number" min="1" className="admin-input" value={form.productionDays} onChange={(e) => setForm({ ...form, productionDays: e.target.value })} /></div>
-            <div className="admin-field"><label>Condições de Pagamento</label><input className="admin-input" value={form.paymentTerms} onChange={(e) => setForm({ ...form, paymentTerms: e.target.value })} /></div>
+            <div className="admin-field"><label>Sinal / Entrada (%)</label><input type="number" min="0" max="100" className="admin-input" value={form.depositPercent} onChange={(e) => setForm({ ...form, depositPercent: e.target.value })} /></div>
+            <div className="admin-field"><label>Condições de Pagamento</label><input className="admin-input" value={form.paymentTerms} onChange={(e) => setForm({ ...form, paymentTerms: e.target.value })} placeholder="Ex: 30% sinal + 70% em 2x" /></div>
             <div className="admin-field"><label>Validade (dias)</label><input type="number" min="1" className="admin-input" value={form.validDays} onChange={(e) => setForm({ ...form, validDays: e.target.value })} /></div>
+            <div className="admin-field" style={{ justifyContent: "flex-end" }}>
+              <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer" }}>
+                <input type="checkbox" checked={Boolean(form.isTestRecord)} onChange={(e) => setForm({ ...form, isTestRecord: e.target.checked })} />
+                Marcar como registro de teste
+              </label>
+            </div>
           </div>
 
           {error && <p style={{ color: "#ff8e8e", fontSize: "0.86rem" }}>{error}</p>}

@@ -93,7 +93,7 @@ export default function AdminDashboard({ onNavigatePublic }) {
     // Trafego (combina servidor /api/track + espelho local)
     const localEvs = getLocalTrafficEvents();
     try {
-      const trRes = await fetch("/api/track", { cache: "no-store" });
+      const trRes = await fetch("/api/track", { cache: "no-store", credentials: "include" });
       if (trRes.ok) {
         const trJson = await trRes.json();
         const serverEvs = Array.isArray(trJson.events) ? trJson.events : [];
@@ -107,7 +107,8 @@ export default function AdminDashboard({ onNavigatePublic }) {
 
     try {
       const intRes = await fetch("/api/integrations", {
-        headers: { "x-estamify-local-admin": "1" },
+        credentials: "include",
+        cache: "no-store",
       });
       if (intRes.ok) {
         const intJson = await intRes.json();
@@ -137,6 +138,11 @@ export default function AdminDashboard({ onNavigatePublic }) {
     saveCollection("quotes", nextQuotes);
 
     const now = new Date().toISOString();
+    const totalVal = Number(quote.total || 0);
+    const depositPct = Math.min(100, Math.max(0, Number(quote.depositPercent ?? 50)));
+    const depositVal = Number(((totalVal * depositPct) / 100).toFixed(2));
+    const balanceVal = Number((totalVal - depositVal).toFixed(2));
+
     const newOrder = {
       id: `PED-${Date.now().toString().slice(-6)}`,
       quoteId: quote.id,
@@ -145,47 +151,52 @@ export default function AdminDashboard({ onNavigatePublic }) {
       quantity: quote.quantity,
       sizesBreakdown: quote.sizesBreakdown,
       technique: quote.technique,
-      total: quote.total,
+      total: totalVal,
+      depositPercent: depositPct,
       shirtCost: 0,
       printCost: 0,
       shippingCost: Number(quote.shipping || 0),
       commissionCost: 0,
       artApproved: false,
+      isTestRecord: Boolean(quote.isTestRecord),
       stage: "Aprovação da arte",
-      paymentStatus: "Sinal Pago",
+      paymentStatus: depositPct === 100 ? "Quitado" : depositPct > 0 ? "Sinal Pago" : "Pendente",
       deliveryType: "A definir",
       createdAt: now,
-      history: [{ date: now, text: `Pedido gerado a partir do orçamento ${quote.id}.` }],
+      history: [{ date: now, text: `Pedido gerado a partir do orçamento ${quote.id} (Sinal ${depositPct}%).` }],
     };
     const nextOrders = [newOrder, ...orders];
     setOrders(nextOrders);
     saveCollection("orders", nextOrders);
 
-    // Lanca sinal 50% e saldo 50% no financeiro
-    const half = Number(quote.total || 0) / 2;
-    const nextFin = [
-      {
+    const newFinEntries = [];
+    if (depositVal > 0) {
+      newFinEntries.push({
         id: `fin_sinal_${Date.now()}`,
         type: "receita",
-        category: "Sinal de Pedido",
-        description: `Sinal 50% - ${quote.clientName} (${newOrder.id})`,
-        amount: half,
+        category: depositPct === 100 ? "Receita de Pedido" : "Sinal de Pedido",
+        description: `${depositPct === 100 ? "Pagamento 100%" : `Sinal ${depositPct}%`} - ${quote.clientName} (${newOrder.id})`,
+        amount: depositVal,
         date: now.slice(0, 10),
-        installment: "1/2",
+        installment: balanceVal > 0 ? "1/2" : "1/1",
         status: "Pago",
-      },
-      {
+        isTestRecord: Boolean(quote.isTestRecord),
+      });
+    }
+    if (balanceVal > 0) {
+      newFinEntries.push({
         id: `fin_saldo_${Date.now() + 1}`,
         type: "receita",
         category: "Saldo de Pedido",
-        description: `Saldo 50% - ${quote.clientName} (${newOrder.id})`,
-        amount: half,
+        description: `Saldo ${100 - depositPct}% - ${quote.clientName} (${newOrder.id})`,
+        amount: balanceVal,
         date: now.slice(0, 10),
-        installment: "2/2",
+        installment: depositVal > 0 ? "2/2" : "1/1",
         status: "Pendente",
-      },
-      ...financeEntries,
-    ];
+        isTestRecord: Boolean(quote.isTestRecord),
+      });
+    }
+    const nextFin = [...newFinEntries, ...financeEntries];
     setFinanceEntries(nextFin);
     saveCollection("finance_entries", nextFin);
 
@@ -251,7 +262,14 @@ export default function AdminDashboard({ onNavigatePublic }) {
                 <div>
                   <h1>{TABS.find((t) => t.id === activeTab)?.label}</h1>
                   <p className="admin-topbar-sub">
-                    Central de Inteligência Comercial 360° • Persistência: <strong>{storageMode}</strong>
+                    Central de Inteligência Comercial 360° • Banco de Dados:{" "}
+                    <strong>
+                      {storageMode === "supabase"
+                        ? "Supabase (Nuvem Conectada)"
+                        : storageMode === "vercel-kv"
+                          ? "Vercel KV (Nuvem Conectada)"
+                          : "Nuvem não conectada (configure SUPABASE_URL na Vercel)"}
+                    </strong>
                   </p>
                 </div>
                 <div className="admin-actions-row">

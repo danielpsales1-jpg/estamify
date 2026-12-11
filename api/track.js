@@ -43,8 +43,9 @@ function anonymizeIp(req) {
     req.headers?.["x-forwarded-for"]?.split(",")[0]?.trim() ||
     req.headers?.["x-real-ip"] ||
     "unknown";
-  const salt = process.env.ADMIN_SESSION_SECRET || "estamify-lgpd-salt";
-  return crypto.createHash("sha256").update(`${salt}:${raw}`).digest("hex").slice(0, 16);
+  // Segredo dedicado exclusivamente para pseudonimizacao LGPD (separado do ADMIN_SESSION_SECRET)
+  const hmacSecret = process.env.PRIVACY_HMAC_SECRET || "estamify-privacy-hmac-v1";
+  return crypto.createHmac("sha256", hmacSecret).update(raw).digest("hex").slice(0, 16);
 }
 
 async function forwardToGA4(event) {
@@ -166,8 +167,7 @@ export default async function handler(req, res) {
 
   if (req.method === "GET") {
     const session = getSessionFromRequest(req);
-    const hasEnvPassword = Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH);
-    if (hasEnvPassword && !session) {
+    if (!session) {
       return res.status(401).json({ error: "Não autenticado" });
     }
 

@@ -141,7 +141,8 @@ export default function CrmModule({
       try {
         const res = await fetch("/api/integrations", {
           method: "POST",
-          headers: { "Content-Type": "application/json", "x-estamify-local-admin": "1" },
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
           body: JSON.stringify({
             action: "send_whatsapp_single",
             humanApproved: true,

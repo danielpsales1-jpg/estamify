@@ -2,10 +2,6 @@ import { getSessionFromRequest } from "./_lib/auth.js";
 import { getStorageMode } from "./_lib/storage.js";
 
 function checkAuth(req) {
-  const hasEnvPassword = Boolean(process.env.ADMIN_PASSWORD || process.env.ADMIN_PASSWORD_HASH);
-  if (!hasEnvPassword) {
-    return req.headers?.["x-estamify-local-admin"] === "1";
-  }
   return Boolean(getSessionFromRequest(req));
 }
 
