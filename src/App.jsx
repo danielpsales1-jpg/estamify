@@ -637,6 +637,16 @@ function App() {
           <a href="#tecnicas" onClick={fecharMenu}>Portfólio</a>
           <a href="#como-funciona" onClick={fecharMenu}>Sobre</a>
           <a href="#orcamento-rapido" onClick={fecharMenu}>Contato</a>
+          {menuAberto && (
+            <a
+              href="#orcamento-rapido"
+              className="button button-gold"
+              style={{ width: "100%", marginTop: 8 }}
+              onClick={fecharMenu}
+            >
+              <MessageCircle size={17} /> Solicitar Orçamento
+            </a>
+          )}
         </nav>
 
         <div className="nav-actions">

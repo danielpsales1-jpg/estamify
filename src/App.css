@@ -1299,10 +1299,12 @@ h1, h2, h3, h4 {
   .top-strip {
     justify-content: center;
     text-align: center;
+    padding: 8px 4%;
+    font-size: 0.72rem;
   }
   .top-strip-items {
     justify-content: center;
-    gap: 10px;
+    gap: 8px 14px;
   }
   .nav-links,
   .nav-actions .button {
@@ -1317,25 +1319,65 @@ h1, h2, h3, h4 {
     display: flex;
     flex-direction: column;
     position: fixed;
-    inset: 64px 0 0 0;
+    inset: 68px 0 0 0;
     background: var(--bg);
-    padding: 32px 6%;
-    gap: 20px;
+    padding: 28px 6%;
+    gap: 18px;
     z-index: 1200;
     align-items: flex-start;
+    overflow-y: auto;
   }
-  .hero-mini-pillars,
-  .trust-bar-card,
-  .quote-form-pro {
-    grid-template-columns: 1fr 1fr;
+  .hero-ref {
+    padding: 28px 4% 62px;
+  }
+  .hero-mini-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trust-bar-wrap {
+    margin-top: -28px;
+    padding: 0 4%;
+  }
+  .trust-bar-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+    gap: 12px;
+  }
+  .section-wrap {
+    padding: 48px 4%;
+  }
+  .product-grid,
+  .tech-grid-pro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .search-box {
+    width: 100%;
+    min-width: 0;
   }
   .quote-form-pro {
     grid-template-columns: 1fr;
   }
   .quote-split {
-    padding: 22px;
+    padding: 20px;
+    gap: 24px;
   }
   .floating-whatsapp {
     display: none;
+  }
+  .va-container {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 440px) {
+  .trust-bar-card {
+    grid-template-columns: 1fr;
+  }
+  .hero-cta-row .button {
+    width: 100%;
+  }
+  .quick-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 }
