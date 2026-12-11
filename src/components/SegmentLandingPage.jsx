@@ -1,3 +1,4 @@
+import { Shirt } from "lucide-react";
 import { trackEvent } from "../lib/tracking.js";
 
 const WHATSAPP = "5511927351844";
@@ -91,9 +92,10 @@ export default function SegmentLandingPage({ path, onGoHome }) {
           }}
           className="logo"
         >
-          <span className="logo-mark" aria-hidden="true">E</span>
-          <span>
-            Estamify<span>.</span>
+          <Shirt size={30} color="#d96b1b" strokeWidth={2.2} />
+          <span className="logo-text-wrap">
+            <span className="logo-title">Estamify</span>
+            <span className="logo-sub">Personalização Têxtil</span>
           </span>
         </a>
         <button type="button" className="button button-outline button-sm" onClick={onGoHome}>

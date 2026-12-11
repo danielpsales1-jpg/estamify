@@ -1,6 +1,18 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
+import {
+  Award,
+  CheckCircle2,
+  Handshake,
+  Headphones,
+  Layers,
+  MessageCircle,
+  Palette,
+  ShieldCheck,
+  Shirt,
+  Truck,
+} from "lucide-react";
 import "./App.css";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
 import SegmentLandingPage, { SEGMENT_PAGES } from "./components/SegmentLandingPage.jsx";
@@ -588,14 +600,28 @@ function App() {
       />
 
       <div className="top-strip">
-        Produção sob encomenda • Silk Screen &amp; DTF • Pedido mínimo 20 peças • Mogi das Cruzes &amp; envio nacional
+        <div className="top-strip-items">
+          <span className="top-strip-item"><Shirt size={14} color="#ea822f" /> Personalização Profissional de Camisetas</span>
+          <span className="top-strip-item"><Layers size={14} color="#ea822f" /> Silk Screen e DTF</span>
+          <span className="top-strip-item"><Award size={14} color="#ea822f" /> Qualidade Premium</span>
+          <span className="top-strip-item"><Truck size={14} color="#ea822f" /> Entrega Ágil (SP e região)</span>
+        </div>
+        <a
+          className="top-strip-wa"
+          href={linkWhatsApp("Olá! Vim pelo site da ESTAMIFY e gostaria de falar com a equipe.")}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <MessageCircle size={14} /> Fale no WhatsApp
+        </a>
       </div>
 
       <header className="navbar">
         <a href="#inicio" className="logo" onClick={fecharMenu}>
-          <span className="logo-mark" aria-hidden="true">E</span>
-          <span>
-            Estamify<span>.</span>
+          <Shirt size={32} color="#d96b1b" strokeWidth={2.2} />
+          <span className="logo-text-wrap">
+            <span className="logo-title">Estamify</span>
+            <span className="logo-sub">Personalização Têxtil</span>
           </span>
         </a>
 
@@ -604,24 +630,20 @@ function App() {
           className={menuAberto ? "nav-links open-mobile" : "nav-links"}
           aria-label="Navegação principal"
         >
-          <a href="#produtos" onClick={fecharMenu}>Catálogo</a>
-          <a href="#tecnicas" onClick={fecharMenu}>Silk &amp; DTF</a>
-          <a href="#segmentos" onClick={fecharMenu}>Segmentos</a>
-          <a href="#como-funciona" onClick={fecharMenu}>Processo</a>
-          <a href="#faq" onClick={fecharMenu}>Dúvidas</a>
+          <a href="#inicio" className="active-nav" onClick={fecharMenu}>Home</a>
+          <a href="#produtos" onClick={fecharMenu}>Produtos</a>
+          <a href="#segmentos" onClick={fecharMenu}>Soluções</a>
+          <a href="#tecnicas" onClick={fecharMenu}>Portfólio</a>
+          <a href="#como-funciona" onClick={fecharMenu}>Sobre</a>
+          <a href="#orcamento-rapido" onClick={fecharMenu}>Contato</a>
         </nav>
 
         <div className="nav-actions">
-          <a href="#orcamento-rapido" className="button button-outline button-sm">
-            Orçamento Rápido
-          </a>
           <a
-            href={linkWhatsApp("Olá! Vim pelo site da ESTAMIFY e gostaria de solicitar um orçamento (pedido mínimo 20 peças).")}
-            target="_blank"
-            rel="noreferrer"
+            href="#orcamento-rapido"
             className="button button-gold button-sm"
           >
-            WhatsApp ↗
+            <MessageCircle size={16} /> Solicitar Orçamento
           </a>
           <button
             type="button"
@@ -638,94 +660,115 @@ function App() {
 
       <main>
         <section
-          className="hero-pro"
+          className="hero-ref"
           id="inicio"
           ref={heroRef}
           onMouseMove={handleHeroMouseMove}
         >
-          <div className="hero-grid">
+          <div className="hero-ref-grid">
             <div>
-              <div className="hero-pill">
-                <span className="authority-dot" aria-hidden="true" />
-                ESTAMPARIA TÊXTIL B2B &amp; MARCAS • MOGI DAS CRUZES
-              </div>
-
               <h1>
-                Camisetas personalizadas que elevam <span>sua marca.</span>
+                SUA CAMISETA.
+                <span>SUA IDENTIDADE.</span>
               </h1>
 
               <p className="hero-lead">
-                Produção profissional em Silk Screen e DTF para empresas, marcas autorais,
-                escolas, igrejas e eventos. Caimento impecável, aprovação digital da arte
-                e prazo transparente do início à entrega.
+                Personalização de camisetas, uniformes e peças exclusivas para sua
+                empresa, evento, equipe ou grupo.
               </p>
 
-              <div className="hero-ctas">
+              <div className="hero-mini-pillars">
+                <div className="hero-mini-pillar">
+                  <span className="hero-mini-icon"><Shirt size={20} /></span>
+                  <span>Qualidade Premium</span>
+                </div>
+                <div className="hero-mini-pillar">
+                  <span className="hero-mini-icon"><Layers size={20} /></span>
+                  <span>Silk Screen e DTF</span>
+                </div>
+                <div className="hero-mini-pillar">
+                  <span className="hero-mini-icon"><Truck size={20} /></span>
+                  <span>Produção Ágil</span>
+                </div>
+                <div className="hero-mini-pillar">
+                  <span className="hero-mini-icon"><Handshake size={20} /></span>
+                  <span>Atendimento Personalizado</span>
+                </div>
+              </div>
+
+              <div className="hero-cta-row">
                 <a className="button button-gold" href="#orcamento-rapido">
-                  Solicitar Orçamento Personalizado ↗
+                  <MessageCircle size={18} /> Solicitar meu Orçamento →
                 </a>
                 <a className="button button-outline" href="#produtos">
-                  Explorar Catálogo ({PRODUTOS.length} modelos)
+                  Ver Produtos
                 </a>
               </div>
 
-              <div className="hero-specs">
-                <div className="hero-spec-item">
-                  <strong>20 peças</strong>
-                  <span>Pedido mínimo comercial</span>
-                </div>
-                <div className="hero-spec-item">
-                  <strong>Silk &amp; DTF</strong>
-                  <span>Alta definição e durabilidade</span>
-                </div>
-                <div className="hero-spec-item">
-                  <strong>100% Direto</strong>
-                  <span>Atendimento via WhatsApp</span>
-                </div>
+              <div className="hero-min-note">
+                <CheckCircle2 size={17} color="#d96b1b" />
+                <span>Pedido mínimo: <strong>20 peças</strong></span>
               </div>
             </div>
 
-            <div className="hero-visual-card">
+            <div className="hero-visual-ref">
               <img
                 src="/estamify-premium/hero.webp"
-                alt="Peças personalizadas Estamify para marcas e empresas"
+                alt="Modelos vestindo peças personalizadas Estamify"
                 loading="eager"
                 fetchPriority="high"
                 onError={(e) => {
                   e.currentTarget.style.display = "none";
                 }}
               />
-              <div className="hero-floating-badge">
-                <div>
-                  <strong>Estamify Atelier</strong>
-                  <br />
-                  <span>Frente, costas e mangas sob medida</span>
-                </div>
-                <span style={{ color: "#d2b18d", fontWeight: 700 }}>P ao G1 • Infantil</span>
-              </div>
             </div>
           </div>
         </section>
 
-        <div className="authority-strip">
-          <div className="authority-inner">
-            <span className="authority-item"><span className="authority-dot" />Pedido mínimo de 20 peças</span>
-            <span className="authority-item"><span className="authority-dot" />Silk Screen &amp; DTF profissional</span>
-            <span className="authority-item"><span className="authority-dot" />Aprovação da arte antes de produzir</span>
-            <span className="authority-item"><span className="authority-dot" />Mogi das Cruzes, Alto Tietê e todo Brasil</span>
+        <div className="trust-bar-wrap">
+          <div className="trust-bar-card">
+            <div className="trust-bar-item">
+              <span className="trust-bar-icon"><Award size={20} /></span>
+              <span>Produção sob medida para marcas e empresas</span>
+            </div>
+            <div className="trust-bar-item">
+              <span className="trust-bar-icon"><ShieldCheck size={20} /></span>
+              <span>Materiais de alta durabilidade</span>
+            </div>
+            <div className="trust-bar-item">
+              <span className="trust-bar-icon"><Palette size={20} /></span>
+              <span>Personalização total (com sua arte)</span>
+            </div>
+            <div className="trust-bar-item">
+              <span className="trust-bar-icon"><Headphones size={20} /></span>
+              <span>Suporte e orçamento rápido via WhatsApp</span>
+            </div>
           </div>
         </div>
 
         <section className="section-wrap" id="produtos">
-          <div className="section-header-split">
-            <div>
-              <span className="eyebrow">CATÁLOGO ESTAMIFY</span>
-              <h2>Escolha a modelagem ideal para o seu projeto.</h2>
-            </div>
-            <p>
-              Visualize frente, costas e mangas, simule a cor base da peça e consulte
-              a tabela de medidas antes de pedir seu orçamento.
-            </p>
+          <div className="section-center-head">
+            <h2>Nossos Produtos</h2>
+            <p>Diversas opções para o seu projeto, do básico ao corporativo.</p>
+          </div>
+
+          <div className="quick-strip-grid">
+            {PRODUTOS.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className="quick-strip-card"
+                onClick={() => {
+                  setCategoriaAtiva("Todos");
+                  setBusca(p.nome);
+                }}
+              >
+                <div className="quick-strip-thumb">
+                  <ImagemProduto basePath={p.vistas[0].src} alt={p.nome} loading="lazy" />
+                </div>
+                <strong>{p.nome}</strong>
+              </button>
+            ))}
           </div>
 
           <div className="catalog-toolbar">
@@ -857,7 +900,7 @@ function App() {
           )}
         </section>
 
-        <section className="surface-band" id="tecnicas">
+        <section className="cream-band" id="tecnicas">
           <div className="section-wrap">
             <div className="section-header-split">
               <div>
@@ -881,7 +924,7 @@ function App() {
                   <div className="tech-card-content">
                     <span className="eyebrow">{tecnica.numero} • {tecnica.nome}</span>
                     <h3>{tecnica.titulo}</h3>
-                    <p style={{ color: "#d5cfc5", marginTop: 8 }}>{tecnica.descricao}</p>
+                    <p style={{ color: "var(--text-soft)", marginTop: 8 }}>{tecnica.descricao}</p>
                     <ul>
                       {tecnica.pontos.map((ponto) => (
                         <li key={ponto}>{ponto}</li>
@@ -941,7 +984,7 @@ function App() {
           </div>
         </section>
 
-        <section className="surface-band" id="como-funciona">
+        <section className="cream-band" id="como-funciona">
           <div className="section-wrap">
             <div className="section-header-split">
               <div>
@@ -970,11 +1013,11 @@ function App() {
               <h2 style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)", lineHeight: 1.14, marginBottom: 14 }}>
                 Receba sua proposta comercial personalizada.
               </h2>
-              <p style={{ color: "#d5cfc5", marginBottom: 20 }}>
+              <p style={{ color: "var(--text-soft)", marginBottom: 20 }}>
                 Preencha os dados do seu lote ao lado. Registramos seu atendimento na hora
                 e abrimos o WhatsApp com todas as informações organizadas para agilizar seu orçamento.
               </p>
-              <div style={{ display: "grid", gap: 10, fontSize: "0.9rem", color: "#d5cfc5" }}>
+              <div style={{ display: "grid", gap: 10, fontSize: "0.9rem", color: "var(--text)" }}>
                 <div>✓ <strong>Pedido mínimo:</strong> 20 peças (pode mesclar tamanhos)</div>
                 <div>✓ <strong>Técnicas:</strong> Silk Screen e DTF de alta definição</div>
                 <div>✓ <strong>Segurança:</strong> Aprovação da arte antes da produção</div>
@@ -1138,12 +1181,13 @@ function App() {
         <div className="footer-grid">
           <div className="footer-col">
             <a href="#inicio" className="logo" style={{ marginBottom: 12 }}>
-              <span className="logo-mark" aria-hidden="true">E</span>
-              <span>
-                Estamify<span>.</span>
+              <Shirt size={28} color="#ea822f" strokeWidth={2.2} />
+              <span className="logo-text-wrap">
+                <span className="logo-title" style={{ color: "#ffffff" }}>Estamify</span>
+                <span className="logo-sub" style={{ color: "#c9bfb4" }}>Personalização Têxtil</span>
               </span>
             </a>
-            <p style={{ color: "#9b9488", fontSize: "0.88rem", maxWidth: 320 }}>
+            <p style={{ color: "#c9bfb4", fontSize: "0.88rem", maxWidth: 320 }}>
               SUA ARTE. SEU ESTILO. Personalização têxtil profissional em Silk Screen e DTF em Mogi das Cruzes e para todo o Brasil.
             </p>
           </div>
